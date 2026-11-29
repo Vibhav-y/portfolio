@@ -25,14 +25,14 @@ export default function BlogIndex() {
     <BlogShell>
       <main className="blog-index" id="blog-main">
         <header className="blog-index__head">
-          <div><span className="mono-label">THE FIELD NOTES / VIBHAV YADAV</span>
+          <div>
             <h1>Things learned.<br/><em>Things worth sharing.</em></h1>
             <p>Build logs, little discoveries, and the occasional rabbit hole. Notes from figuring things out, one project at a time.</p>
           </div>
           <aside className="blog-notebook" aria-label="About these notes"><span className="blog-notebook__tape" aria-hidden="true"/><span className="mono-label">A NOTE TO SELF</span><p>Build something.<br/>Learn something.<br/><em>Write it down.</em></p><span className="blog-notebook__signature">stay curious ✳</span></aside>
         </header>
         {latest.length > 0 && <section aria-labelledby="latest-notes-title">
-          <div className="blog-shelf-label"><h2 id="latest-notes-title">01 / FRESH FROM THE NOTEBOOK</h2><span>the latest notes ↴</span></div>
+          <div className="blog-shelf-label"><h2 id="latest-notes-title" className="visually-hidden">Fresh from the notebook</h2><span>the latest notes ↴</span></div>
           <ul className="blog-grid blog-grid--latest">
             {latest.map((post, index) => <li key={post.slug}>
               <Link href={`/blog/${post.slug}`} className="blog-card">
@@ -49,7 +49,7 @@ export default function BlogIndex() {
           </ul>
         </section>}
         {older.length > 0 && <section aria-labelledby="older-notes-title">
-          <div className="blog-shelf-label"><h2 id="older-notes-title">02 / EARLIER NOTES</h2><span>more from the notebook</span></div>
+          <div className="blog-shelf-label"><h2 id="older-notes-title" className="visually-hidden">Earlier notes</h2><span>more from the notebook</span></div>
           <ul className="blog-archive">
             {older.map((post, index) => <li key={post.slug}>
               <Link href={`/blog/${post.slug}`} className="blog-archive__row">

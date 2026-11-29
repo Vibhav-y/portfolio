@@ -18,12 +18,6 @@ export default function sitemap() {
       priority: 1,
     },
     {
-      url: `${SITE_URL}/projects`,
-      lastModified: new Date('2026-06-03'),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
       url: `${SITE_URL}/blog`,
       lastModified: new Date(newestPost),
       changeFrequency: 'weekly',

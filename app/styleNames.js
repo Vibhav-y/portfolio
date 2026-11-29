@@ -19,13 +19,13 @@ export const playground = {
   "noteSignature": "playground-noteSignature",
   "miniNote": "playground-miniNote",
   "lab": "playground-lab",
-  "smallNote": "playground-smallNote",
   "labGrid": "playground-labGrid",
   "journey": "playground-journey",
   "trainingBadge": "playground-trainingBadge",
   "now": "playground-now",
   "nowIcon": "playground-nowIcon",
   "contact": "playground-contact",
+  "footerCard": "playground-footerCard",
   "contactTop": "playground-contactTop",
   "contactActions": "playground-contactActions",
   "copyButton": "playground-copyButton",
@@ -35,7 +35,6 @@ export const playground = {
   "dotMatrix": "playground-dotMatrix",
   "brandMark": "playground-brandMark",
   "brandName": "playground-brandName",
-  "disciplineStrip": "playground-disciplineStrip",
   "process": "playground-process",
   "atmosphereHero": "playground-atmosphereHero",
   "atmosphereCopy": "playground-atmosphereCopy",
@@ -68,34 +67,24 @@ export const playground = {
   "indexFeatures": "playground-indexFeatures"
 }
 
-export const certificates = {
-  "archive": "certificates-archive",
-  "heading": "certificates-heading",
-  "issuer": "certificates-issuer",
-  "viewer": "certificates-viewer",
-  "viewerBar": "certificates-viewerBar",
-  "viewerContent": "certificates-viewerContent",
-  "zoomed": "certificates-zoomed",
-  "collection": "certificates-collection",
-  "stage": "certificates-stage",
-  "stack": "certificates-stack",
-  "backSheet": "certificates-backSheet",
-  "frontSheet": "certificates-frontSheet",
-  "stackCaption": "certificates-stackCaption",
-  "selectionIntro": "certificates-selectionIntro",
-  "credentialList": "certificates-credentialList",
-  "listNumber": "certificates-listNumber",
-  "departingSheet": "certificates-departingSheet",
-  "arrivingSheet": "certificates-arrivingSheet",
-  "issueDate": "certificates-issueDate",
-  "description": "certificates-description",
-  "skills": "certificates-skills",
-  "verifyLink": "certificates-verifyLink",
-  "navigation": "certificates-navigation",
-  "scribble": "certificates-scribble",
-  "doodle": "certificates-doodle",
-  "tape": "certificates-tape",
-  "keepsake": "certificates-keepsake"
+export const credentials = {
+  "block": "credential-block",
+  "heading": "credential-heading",
+  "ledger": "credential-ledger",
+  "list": "credential-list",
+  "row": "credential-row",
+  "issuer": "credential-issuer",
+  "title": "credential-title",
+  "note": "credential-note",
+  "date": "credential-date",
+  "preview": "credential-preview",
+  "viewer": "credential-viewer",
+  "viewerBar": "credential-viewerBar",
+  "viewerTools": "credential-viewerTools",
+  "viewerVerify": "credential-viewerVerify",
+  "viewerContent": "credential-viewerContent",
+  "viewerNav": "credential-viewerNav",
+  "zoomed": "credential-zoomed"
 }
 
 export const orbit = {
@@ -175,22 +164,14 @@ export const eclipse = {
   "penStroke": "eclipse-penStroke"
 }
 
-export const projects = {
-  "page": "projects-page",
-  "main": "projects-main",
-  "heading": "projects-heading",
-  "grid": "projects-grid",
-  "card": "projects-card",
-  "meta": "projects-meta",
-  "preview": "projects-preview",
-  "placeholder": "projects-placeholder",
-  "story": "projects-story",
-  "year": "projects-year",
-  "summary": "projects-summary",
-  "tags": "projects-tags",
-  "details": "projects-details",
-  "stats": "projects-stats",
-  "links": "projects-links",
-  "footer": "projects-footer"
+export const contact = {
+  "section": "contact-section",
+  "intro": "contact-intro",
+  "eyebrow": "contact-eyebrow",
+  "lede": "contact-lede",
+  "channels": "contact-channels",
+  "channelLabel": "contact-channelLabel",
+  "channelValue": "contact-channelValue",
+  "copy": "contact-copy",
+  "note": "contact-note"
 }
-
