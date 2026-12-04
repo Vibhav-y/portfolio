@@ -1,0 +1,13 @@
+# Blog: Vibhav Yadav
+
+Notes on what I build and what I learn along the way. 7 posts, newest first. Each link is the plain-Markdown version; the web page is the same address without `.md`.
+
+- [646 Packages I Didn't Write: What the npm Attacks of 2025 Mean for Your Project](https://vibhavy.dev/blog/npm-supply-chain-attacks.md) (Dec 3, 2026): In 2025, attackers phished npm maintainers and released a worm that spread through package install scripts. What actually happened, how it got onto developers' machines, and the specific settings that would have kept a typical Next.js project out of it, using this site's own dependencies as the example.
+- [Passwords Are on Their Way Out: A Developer's Guide to Passkeys](https://vibhavy.dev/blog/passkeys-for-web-developers.md) (Nov 18, 2026): Google, Apple and Microsoft are steering their users away from passwords and toward passkeys. What a passkey actually is, why it stops phishing, what changes in your database and sign-in flow, and the problems that are still unsolved.
+- [One Person, Many Channels: The Audience Data Layer in AudienceOS](https://vibhavy.dev/blog/one-audience-data-layer.md) (Oct 21, 2026): Every channel a business uses knows a slice of each customer. This is how AudienceOS stitches those slices into one person, keeps an event log instead of overwriting rows, compiles segments to SQL, and credits revenue to the campaign that earned it.
+- [Plan, Don't Send: Approval Gates for an Agent in AudienceOS](https://vibhavy.dev/blog/agents-with-approval-gates.md) (Sep 16, 2026): How AudienceOS lets an agent plan a whole campaign, from audience and channel to the message itself, and still never sends anything without a person's yes. Tools are split by what they can break, proposals are stored as data, and approvals go stale when the campaign changes.
+- [From TCS NQT to TCS Prime: My Journey So Far](https://vibhavy.dev/blog/tcs-nqt-to-prime.md) (Jul 15, 2026): A personal story about preparing for TCS NQT, unexpectedly getting shortlisted for TCS Prime, facing the interviews, and now waiting for the final result while reflecting on the lessons learned.
+- [How CRDTs Power Real-Time Editing in Jottr](https://vibhavy.dev/blog/crdts-in-jottr.md) (Jul 8, 2026): How the conflict-free replicated data types behind Jottr's collaborative editor work, why locks fail when people go offline, and what the approach cost in latency.
+- [Where Should You Render? A Field Guide to Web Rendering Strategies](https://vibhavy.dev/blog/rendering-strategies.md) (Jun 22, 2026): What CSR, SSR, SSG, ISR and edge rendering each optimize for, the numbers that separate them, and how I pick one for each route.
+
+RSS: https://vibhavy.dev/blog/rss.xml

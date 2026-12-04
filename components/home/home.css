@@ -1,0 +1,1905 @@
+/* ──────────────────────────────────────────────────────────────────────────
+   Home — dark world.
+
+   Scoped to .v5 so the blog, which still runs on the light glass theme in
+   globals.css, is completely untouched. Only `body[data-v5]` reaches outside,
+   and only to stop the light page colour showing through on overscroll.
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* :has(.v5) matches from the very first paint, straight off the server HTML,
+   so the light theme in globals.css never flashes before the script that
+   sets data-v5 has run. */
+html:has(.v5), body:has(.v5),
+html[data-v5], body[data-v5] {
+  background: #0d0c0b;
+  color: #eee9e0;
+}
+
+/* The page scrollbar belongs to <html>, outside .v5, so it is styled here: a
+   thin neutral thumb on a transparent track, which shows whatever ground the
+   current mood has painted — dark or light, never a white gutter. */
+html:has(.v5), html[data-v5] {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(150, 144, 136, .5) transparent;
+}
+html:has(.v5)::-webkit-scrollbar { width: 8px; }
+html:has(.v5)::-webkit-scrollbar-track { background: transparent; }
+html:has(.v5)::-webkit-scrollbar-thumb { background: rgba(150, 144, 136, .5); border-radius: 99px; }
+.v5 ::selection { background: var(--fg); color: var(--bg); }
+
+.v5 {
+  /* The starting mood (ink) — the same values as [data-mood='ink'] below.
+     MoodShift rewrites these on scroll once it is running. */
+
+  /* ground */
+  --bg:        #0d0c0b;
+  --bg-raise:  #161513;
+  --bg-sink:   #080807;
+
+  /* ink */
+  --fg:        #eee9e0;
+  --mute:      rgba(238, 233, 224, 0.58);
+  --dim:       rgba(238, 233, 224, 0.36);
+
+  /* structure */
+  --line:      rgba(238, 233, 224, 0.10);
+  --line-hi:   rgba(238, 233, 224, 0.20);
+
+  /* signal */
+  --accent:    #d9a77a;
+  --on-accent: #0d0c0b;
+  --live:      #3fcf86;
+
+  /* type */
+  --display: 'Switzer', var(--ff-sans), system-ui, sans-serif;
+  --mono:    var(--ff-mono), ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* rhythm — one scale for the whole page */
+  --gutter:  clamp(20px, 5vw, 64px);
+  --act-pad: clamp(72px, 11vh, 150px);
+
+  --ease: cubic-bezier(.22,1,.36,1);
+
+  /* the nav and the footer are the same shape mirrored: a card on the page's
+     gutters, its edge-side corners flared into a small curve, and from each
+     curve a hairline of the same material runs on to the screen's side */
+  --corner: 16px;   /* the convex corners facing the page */
+  --flare: 16px;    /* the concave curve into the edge line, same radius as the corners;
+                       it starts below the line so the line never cuts into it */
+  --edge: 8px;      /* the line that carries on from the curve to the side */
+  /* the curved pieces, drawn as vector shapes rather than radial gradients,
+     which browsers soften: these stay as crisp as any other edge. Each flare
+     piece is one pixel larger than its radius and solid in that extra pixel,
+     so it overlaps the line and the bar instead of meeting them on a seam.
+     They are drawn for the radius in force, so they change with --flare. */
+  --fillet-nav-l: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M0 0H17V17H16A16 16 0 0 0 0 1Z'/%3E%3C/svg%3E");
+  --fillet-nav-r: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M0 0H17V1A16 16 0 0 0 1 17H0Z'/%3E%3C/svg%3E");
+  --fillet-foot-l: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M16 0H17V17H0V16A16 16 0 0 0 16 0Z'/%3E%3C/svg%3E");
+  --fillet-foot-r: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M0 0H1A16 16 0 0 0 17 16V17H0Z'/%3E%3C/svg%3E");
+  --corner-nav-l: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Cpath d='M1 0V1A1 1 0 0 1 0 0Z'/%3E%3C/svg%3E");
+  --corner-nav-r: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Cpath d='M0 0H1A1 1 0 0 1 0 1Z'/%3E%3C/svg%3E");
+  --corner-foot-l: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Cpath d='M1 1H0A1 1 0 0 1 1 0Z'/%3E%3C/svg%3E");
+  --corner-foot-r: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Cpath d='M0 1V0A1 1 0 0 1 1 1Z'/%3E%3C/svg%3E");
+
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--display);
+  position: relative;
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+/* ── moods ──────────────────────────────────────────────────────────────────
+   The page reads as one arc of light, not a colour per act: night for the
+   person and the work, full daylight for the method, a warmer stone for the
+   parts that are read and scanned, night again to close.
+
+   The palette lives here and nowhere else. Each act names its mood with
+   data-mood and carries that mood's tokens as --m-*. With no script, the
+   fallback below maps them straight onto the act and it paints its own
+   ground: hard seams, but every act readable in its own light. MoodShift
+   reads the same --m-* values and, once it is running ([data-moods] on .v5),
+   the acts go transparent and one ground under the whole page ramps between
+   them instead. A mood is the whole set, not just a background — ink,
+   hairlines and accent are all tuned to the ground.                      */
+
+[data-mood='ink'] {
+  --m-bg: #0d0c0b;  --m-bg-raise: #161513;  --m-bg-sink: #080807;
+  --m-line: rgba(238, 233, 224, 0.10);  --m-line-hi: rgba(238, 233, 224, 0.20);
+  --m-fg: #eee9e0;  --m-mute: rgba(238, 233, 224, 0.58);  --m-dim: rgba(238, 233, 224, 0.36);
+  --m-accent: #d9a77a;  --m-on-accent: #0d0c0b;
+}
+/* limestone, not cream */
+[data-mood='bone'] {
+  --m-bg: #e7e2d8;  --m-bg-raise: #efebe3;  --m-bg-sink: #ddd7cb;
+  --m-line: rgba(23, 21, 18, 0.12);  --m-line-hi: rgba(23, 21, 18, 0.24);
+  --m-fg: #171512;  --m-mute: rgba(23, 21, 18, 0.62);  --m-dim: rgba(23, 21, 18, 0.42);
+  --m-accent: #8c3b22;  --m-on-accent: #efebe3;
+}
+/* paper: the brightest ground on the page, a clean white with only enough
+   warmth to sit beside the limestone that follows it */
+[data-mood='paper'] {
+  --m-bg: #f4f2ee;  --m-bg-raise: #fbfaf8;  --m-bg-sink: #ebe8e2;
+  --m-line: rgba(20, 19, 18, 0.11);  --m-line-hi: rgba(20, 19, 18, 0.22);
+  --m-fg: #141312;  --m-mute: rgba(20, 19, 18, 0.60);  --m-dim: rgba(20, 19, 18, 0.40);
+  --m-accent: #8c3b22;  --m-on-accent: #fbfaf8;
+}
+
+.v5:not([data-moods]) [data-mood] {
+  --bg: var(--m-bg);  --bg-raise: var(--m-bg-raise);  --bg-sink: var(--m-bg-sink);
+  --line: var(--m-line);  --line-hi: var(--m-line-hi);
+  --fg: var(--m-fg);  --mute: var(--m-mute);  --dim: var(--m-dim);
+  --accent: var(--m-accent);  --on-accent: var(--m-on-accent);
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* Fine film grain. One fixed layer for the whole page rather than a texture
+   per section — it never repaints while scrolling. */
+.v5::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: .04;
+  background-image: radial-gradient(var(--fg) .7px, transparent .8px);
+  background-size: 3px 3px;
+}
+
+.v5 ::-webkit-scrollbar { width: 10px; }
+.v5 ::-webkit-scrollbar-track { background: var(--bg-sink); }
+.v5 ::-webkit-scrollbar-thumb { background: var(--line-hi); border-radius: 99px; }
+.v5 ::-webkit-scrollbar-thumb:hover { background: var(--dim); }
+
+/* :where keeps this at class weight, so any link that sets its own colour
+   (the primary button, the nav CTA) wins instead of inheriting the ink. */
+.v5 :where(a) { color: inherit; text-decoration: none; }
+.v5 h1, .v5 h2, .v5 h3 { font-weight: 600; letter-spacing: -.035em; }
+
+.v5 :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.v5-skip {
+  position: absolute;
+  left: -9999px;
+  top: 10px;
+  z-index: 200;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.v5-skip:focus { left: 16px; }
+
+/* ── shared primitives ───────────────────────────────────────────────────── */
+
+.v5-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.v5-act {
+  position: relative;
+  z-index: 2;
+  padding-block: var(--act-pad);
+  padding-inline: var(--gutter);
+}
+
+.v5-actHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(36px, 6vh, 72px);
+}
+.v5-actHead h2 {
+  font-size: clamp(32px, 5.2vw, 62px);
+  line-height: .98;
+  max-width: 16ch;
+}
+.v5-actHead h2 em { font-style: normal; color: var(--mute); }
+
+/* buttons — the one control vocabulary for the whole page */
+.v5-btn {
+  --btn-bg: transparent;
+  --btn-fg: var(--fg);
+  --btn-bd: var(--line-hi);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 15px 26px;
+  border-radius: 999px;
+  border: 1px solid var(--btn-bd);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--display);
+  font-size: 14.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color .25s var(--ease), background-color .25s var(--ease),
+              color .25s var(--ease);
+  will-change: transform;
+}
+.v5-btn:hover { border-color: var(--mute); }
+/* Primary is the ink itself, inverted — it reads as the strongest thing on
+   any ground without needing a colour of its own. */
+.v5-btn--primary {
+  --btn-bg: var(--fg);
+  --btn-fg: var(--bg);
+  --btn-bd: var(--fg);
+  font-weight: 500;
+}
+.v5-btn--primary:hover {
+  --btn-bg: color-mix(in srgb, var(--fg) 84%, var(--bg));
+  --btn-bd: color-mix(in srgb, var(--fg) 84%, var(--bg));
+}
+.v5-btn svg { transition: transform .3s var(--ease); }
+.v5-btn:hover svg { transform: translate(2px, -2px); }
+
+/* a link that wipes its underline in from the left */
+.v5-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--fg);
+  padding-bottom: 2px;
+}
+.v5-link::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .4s var(--ease);
+}
+.v5-link:hover::after { transform: scaleX(1); }
+
+.v5-rule {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 0;
+}
+
+/* ── nav ─────────────────────────────────────────────────────────────────── */
+
+/* Hung from the top edge: rounded where it faces the page, flared where it
+   meets the screen, with a hairline running on from each flare to the side
+   of the screen. The box spans the full width and the mask carves the shape,
+   so the curve and the line are the nav's own material rather than patched
+   on beside it. The footer is the same shape the other way up. */
+.v5-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 4px;
+  /* one inset between the bar and the button at its end, on every side the
+     button faces (the line above, the side, the bottom), so the button can
+     sit concentric in the corner: its radius is the corner minus the inset */
+  --inset: 8px;
+  padding: calc(var(--edge) + var(--inset)) calc(var(--inset) + var(--gutter)) var(--inset) calc(26px + var(--gutter));
+  /* solid: the page never shows through the bar */
+  background: color-mix(in srgb, var(--fg) 7%, var(--bg));
+  /* layers overlap by a pixel so their anti-aliased edges never leave a
+     hairline seam where they meet */
+  --shape:
+    linear-gradient(#000 0 0) var(--gutter) 0 / calc(100% - 2 * var(--gutter)) calc(100% - var(--corner) + 1px) no-repeat,
+    linear-gradient(#000 0 0) 50% 100% / calc(100% - 2 * var(--gutter) - 2 * var(--corner) + 4px) var(--corner) no-repeat,
+    var(--corner-nav-l) var(--gutter) 100% / var(--corner) var(--corner) no-repeat,
+    var(--corner-nav-r) calc(100% - var(--gutter)) 100% / var(--corner) var(--corner) no-repeat,
+    var(--fillet-nav-l) calc(var(--gutter) - var(--flare)) calc(var(--edge) - 1px) / calc(var(--flare) + 1px) calc(var(--flare) + 1px) no-repeat,
+    var(--fillet-nav-r) calc(100% - var(--gutter) + var(--flare)) calc(var(--edge) - 1px) / calc(var(--flare) + 1px) calc(var(--flare) + 1px) no-repeat,
+    linear-gradient(#000 0 0) 0 0 / 100% var(--edge) no-repeat;
+  -webkit-mask: var(--shape);
+  mask: var(--shape);
+}
+
+.v5-nav__brand {
+  justify-self: start;
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-left: -6px;
+  border-radius: 50%;
+  perspective: 240px;
+}
+/* the VY mark, painted in the ink of whatever mood is on screen: the PNG is
+   only its shape, so it follows the page from dark grounds to light ones */
+.v5-nav__mark {
+  width: 28px;
+  aspect-ratio: 196 / 140;
+  background: var(--fg);
+  -webkit-mask: url(/brand-mark.png) center / contain no-repeat;
+  mask: url(/brand-mark.png) center / contain no-repeat;
+  transition: transform .8s var(--ease);
+}
+.v5-nav__brand:hover .v5-nav__mark,
+.v5-nav__brand:focus-visible .v5-nav__mark { transform: rotateY(360deg); }
+@media (prefers-reduced-motion: reduce) {
+  .v5-nav__mark { transition: none; }
+}
+.v5-nav__links { display: flex; align-items: center; gap: 2px; }
+.v5-nav__link {
+  position: relative;
+  font-size: 13.5px;
+  color: var(--mute);
+  padding: 8px 13px;
+  border-radius: 999px;
+  transition: color .25s var(--ease);
+  white-space: nowrap;
+}
+.v5-nav__link:hover { color: var(--fg); }
+.v5-nav__link[data-active='true'] { color: var(--fg); }
+.v5-nav__link[data-active='true']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--line);
+  z-index: -1;
+}
+.v5-nav__cta {
+  justify-self: end;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 13.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 18px;
+  border-radius: calc(var(--corner) - var(--inset));
+  white-space: nowrap;
+  transition: background-color .25s var(--ease);
+}
+.v5-nav__cta:hover { background: color-mix(in srgb, var(--fg) 84%, var(--bg)); }
+
+/* phone: the pill becomes a bar with a sheet behind it */
+.v5-nav__burger { display: none; }
+
+@media (max-width: 859px) {
+  .v5-nav {
+    display: flex;
+    justify-content: space-between;
+    --inset: 6px;
+    padding: calc(var(--edge) + var(--inset)) calc(var(--inset) + var(--gutter)) var(--inset) calc(18px + var(--gutter));
+  }
+  .v5-nav__links { display: none; }
+  .v5-nav__brand { margin-right: 0; }
+  .v5-nav__burger {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 42px;
+    height: 36px;  /* as tall as the logo, so the bar fits both with the same inset */
+    align-items: center;
+    border: 1px solid var(--line-hi);
+    border-radius: calc(var(--corner) - var(--inset));
+    background: transparent;
+    cursor: pointer;
+  }
+  .v5-nav__burger i {
+    display: block;
+    width: 15px;
+    height: 1.5px;
+    background: var(--fg);
+    transition: transform .34s var(--ease), opacity .2s linear;
+  }
+  .v5-nav[data-open='true'] .v5-nav__burger i:nth-child(1) { transform: translateY(3.25px) rotate(45deg); }
+  .v5-nav[data-open='true'] .v5-nav__burger i:nth-child(2) { opacity: 0; }
+  .v5-nav__cta { display: none; }
+}
+
+.v5-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background: var(--bg-sink);
+  padding: 92px var(--gutter) 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  visibility: hidden;
+  opacity: 0;
+}
+.v5-sheet a {
+  font-size: clamp(30px, 9vw, 44px);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.v5-sheet__cta { margin-top: auto; }
+
+/* ── hero ──────────────────────────────────────────────────────────────────
+   A magazine opener rather than a landing page: a quiet top line, one
+   sentence beside one portrait, and the name set edge to edge along the foot
+   of the screen. Its size is fitted in Hero.jsx; the vw value here is only
+   the first paint before that measurement lands.                          */
+
+.v5-hero {
+  position: relative;
+  z-index: 2;
+  /* a size container, so the name can be set in cqw: exactly the hero's
+     content width, with no script measuring anything */
+  container-type: inline-size;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: 104px var(--gutter) 0;
+}
+
+.v5-hero__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: clamp(32px, 6vw, 96px);
+  padding-block: clamp(28px, 5vh, 56px);
+}
+
+.v5-hero__title {
+  font-size: clamp(40px, 5.2vw, 82px);
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -.035em;
+}
+/* each line clips its own reveal */
+.v5-hero__line { display: block; overflow: hidden; }
+.v5-hero__line > span { display: block; }
+.v5-hero__lead { color: var(--mute); }
+
+/* one line tall: the track of words turns over behind this window */
+.v5-hero__roll { height: 1.12em; }
+/* Each line holds 2.4s and turns over in 0.9s: 3.3s a line, 13.2s round.
+   The fifth line is a copy of the first, so the jump back to the top lands
+   on the same word and cannot be seen. */
+.v5-hero__track {
+  display: block;
+  animation: v5-roll 13.2s calc(var(--intro) + 1.2s) infinite;
+}
+@keyframes v5-roll {
+  0%, 18.18%      { transform: translateY(0);        animation-timing-function: cubic-bezier(.87, 0, .13, 1); }
+  25%, 43.18%     { transform: translateY(-1.12em);  animation-timing-function: cubic-bezier(.87, 0, .13, 1); }
+  50%, 68.18%     { transform: translateY(-2.24em);  animation-timing-function: cubic-bezier(.87, 0, .13, 1); }
+  75%, 93.18%     { transform: translateY(-3.36em);  animation-timing-function: cubic-bezier(.87, 0, .13, 1); }
+  100%            { transform: translateY(-4.48em); }
+}
+.v5-hero__word {
+  display: block;
+  height: 1.12em;
+  /* the line box fills the slot and clips to it: with the title's tighter
+     line-height, the tall letters of the next word rose above their slot
+     and showed at the foot of the window */
+  line-height: 1.12;
+  overflow: hidden;
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+.v5-hero__sub {
+  margin-top: clamp(20px, 3vh, 30px);
+  max-width: 46ch;
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.65;
+  color: var(--mute);
+}
+
+.v5-hero__acts {
+  margin-top: clamp(22px, 3.4vh, 34px);
+  display: flex;
+  align-items: center;
+  gap: 14px 30px;
+  flex-wrap: wrap;
+}
+
+/* Sized from the height that is actually left between the top line and the
+   name, so on a short laptop screen the portrait gives way rather than
+   pushing the name below the fold. */
+.v5-hero__figure {
+  margin: 0;
+  width: clamp(170px, min(25vw, calc((100svh - 280px - 12vw) * .75)), 380px);
+}
+.v5-hero__avatar {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--bg-raise);
+}
+.v5-hero__avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 16%;
+  filter: grayscale(1) contrast(1.05);
+  transition: filter .8s var(--ease), transform 1.2s var(--ease);
+}
+@media (hover: hover) {
+  .v5-hero__avatar:hover img { filter: grayscale(0) contrast(1); transform: scale(1.025); }
+}
+
+.v5-hero__name {
+  margin: 0;
+  /* "Vibhav Yadav" in Switzer 500 at this tracking is 5.86em wide; a hair
+     more keeps the last letter clear of the clip */
+  font-size: 15vw;
+  font-size: calc(100cqw / 5.92);
+  font-weight: 500;
+  line-height: .86;
+  letter-spacing: -.055em;
+  white-space: nowrap;
+  overflow: hidden;
+  /* room for the descender of the y, which the clip would otherwise eat */
+  padding-bottom: .1em;
+}
+.v5-hero__name > span { display: inline-block; padding-right: .05em; }
+
+@media (max-width: 859px) {
+  /* one radius for every curve, so the flare into the line and the corners
+     facing the page read as the same bend */
+  .v5 {
+    --flare: 12px;
+    --corner: 12px;
+    --fillet-nav-l: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath d='M0 0H13V13H12A12 12 0 0 0 0 1Z'/%3E%3C/svg%3E");
+    --fillet-nav-r: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath d='M0 0H13V1A12 12 0 0 0 1 13H0Z'/%3E%3C/svg%3E");
+    --fillet-foot-l: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath d='M12 0H13V13H0V12A12 12 0 0 0 12 0Z'/%3E%3C/svg%3E");
+    --fillet-foot-r: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath d='M0 0H1A12 12 0 0 0 13 12V13H0Z'/%3E%3C/svg%3E");
+  }
+  .v5-hero { padding-top: 88px; }
+  .v5-hero__body { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .v5-hero__figure { order: -1; width: min(46vw, 240px); }
+  .v5-hero__title { font-size: clamp(34px, 9.6vw, 52px); }
+}
+
+/* Phones get their own composition, built like a magazine cover rather than
+   the tablet layout shrunk. The portrait runs full bleed from the very top
+   of the screen, the nav floating over it, and dissolves into the ground at
+   its foot so it has no hard bottom edge. The name is set across that
+   dissolve in difference blending: dark where it crosses the white studio
+   backdrop, light where it crosses the shirt and the ground — readable on
+   both, and the photo and the name become one image instead of two blocks
+   fighting for the screen. Tablets keep the layout above. */
+@media (max-width: 600px) {
+  /* The whole opener, buttons included, fits the first screen: the hero is
+     one screen tall and the portrait takes whatever height the name and the
+     copy leave it, down to a floor on very short phones. */
+  .v5-hero {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    padding-top: 0;
+    padding-bottom: clamp(20px, 3.5svh, 32px);
+  }
+  /* let the photo and the copy take their own places in the column */
+  .v5-hero__body { display: contents; }
+
+  .v5-hero__figure {
+    order: 0;
+    display: flex;
+    flex: 1 1 0;
+    min-height: 30svh;
+    width: auto;
+    margin-inline: calc(-1 * var(--gutter));
+  }
+  .v5-hero__avatar {
+    flex: 1;
+    aspect-ratio: auto;
+    border-radius: 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+  }
+  .v5-hero__avatar img { object-position: 50% 4%; }
+
+  /* "Vibhav" is 2.89em wide at this tracking — the wider word sets the size,
+     with room left for the overshoot of the final v */
+  .v5-hero__name {
+    order: 1;
+    position: relative;
+    z-index: 1;
+    /* overlaps the foot of the portrait; less on a short screen, where the
+       portrait is short too and the full overlap would cover the face */
+    margin-top: calc(-1 * clamp(16px, (100svh - 560px) * .45, 30cqw));
+    white-space: normal;
+    font-size: calc(100cqw / 3.06);
+    mix-blend-mode: difference;
+  }
+
+  .v5-hero__copy { order: 2; margin-top: 14px; }
+  .v5-hero__title { font-size: clamp(28px, 8.6vw, 36px); }
+  .v5-hero__sub { margin-top: 12px; font-size: 14.5px; line-height: 1.55; }
+  .v5-hero__acts { margin-top: 18px; }
+}
+
+/* ── hero entrance ───────────────────────────────────────────────────────────
+   Deliberately CSS, not GSAP. It is a one-shot entrance that nothing else is
+   synced to, so it costs no JavaScript, runs before hydration, and cannot be
+   desynced by a React remount. `both` fill keeps the start state before the
+   delay elapses, so nothing flashes unstyled.                                */
+
+@keyframes v5-rise   { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+/* the portrait is uncovered upward, like a print pulled from the tray */
+@keyframes v5-wipe   { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes v5-lineUp { from { transform: translateY(108%); }             to { transform: none; } }
+@keyframes v5-navIn  { from { transform: translateY(-100%); } to { transform: none; } }
+
+/* every delay is counted from --intro: the moment the opening's ground
+   starts to lift, or zero when there is no opening */
+.v5-nav            { animation: v5-navIn .75s var(--ease) calc(var(--intro) + .2s) both; }
+.v5-hero__avatar   { animation: v5-wipe 1.2s var(--ease) calc(var(--intro) + .1s) both; }
+.v5-hero__line > span { animation: v5-lineUp 1s var(--ease) both; }
+.v5-hero__lead > span { animation-delay: calc(var(--intro) + .45s); }
+.v5-hero__roll > span { animation-delay: calc(var(--intro) + .56s); }
+.v5-hero__sub      { animation: v5-rise .7s var(--ease) calc(var(--intro) + .9s) both; }
+.v5-hero__acts     { animation: v5-rise .7s var(--ease) calc(var(--intro) + 1s) both; }
+/* the name comes up last and slowest — it is the weight the page rests on */
+.v5-hero__name > span { animation: v5-lineUp 1.3s var(--ease) calc(var(--intro) + .62s) both; }
+
+/* ── reduced motion ──────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .v5 *, .v5 *::before, .v5 *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* ── act: about ──────────────────────────────────────────────────────────────
+   A short signed note: one sentence on the left, his signature on the right
+   written out by the scroll, and four facts along the foot.             */
+
+.v5-about__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr);
+  gap: clamp(24px, 5vw, 88px);
+  align-items: end;
+}
+
+.v5-about__statement {
+  font-size: clamp(30px, 4.2vw, 64px);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -.035em;
+  max-width: 19ch;
+}
+.v5-about__statement span { color: var(--mute); }
+.v5-about__statement b { color: var(--accent); font-weight: 400; }
+
+/* The signature, in the accent ink. Each stroke is drawn across its own
+   slice of the drawing's pass through the screen (--from / --to, set per
+   path in About.jsx from the pen's real order), so scrolling down writes it
+   and scrolling back up takes it off again. */
+.v5-about__sig {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  view-timeline-name: --sig;
+}
+.v5-about__sig path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .v5-about__sig path {
+      stroke-dashoffset: 1;
+      animation: v5-write linear both;
+      animation-timeline: --sig;
+      animation-range: cover var(--from) cover var(--to);
+    }
+  }
+}
+
+.v5-about__facts {
+  margin-top: clamp(48px, 8vh, 96px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 2.5vw, 40px);
+}
+.v5-fact {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  transition: border-color .4s var(--ease);
+}
+.v5-fact:hover { border-top-color: var(--accent); }
+.v5-fact dt {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.v5-fact dd {
+  margin: 10px 0 0;
+  font-size: clamp(17px, 1.45vw, 20px);
+  line-height: 1.35;
+  letter-spacing: -.015em;
+  max-width: 22ch;
+}
+
+.v5-about__links {
+  margin-top: clamp(28px, 4vh, 44px);
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px clamp(20px, 3vw, 36px);
+  font-size: 15px;
+}
+.v5-about__links svg { color: var(--mute); flex: none; transition: color .25s var(--ease); }
+.v5-about__links a:hover svg { color: var(--fg); }
+/* the handle, in place of an arrow: where the link actually goes */
+.v5-about__handle {
+  margin-left: 3px;
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .02em;
+  transition: color .25s var(--ease);
+}
+.v5-about__links a:hover .v5-about__handle { color: var(--mute); }
+
+@media (max-width: 859px) {
+  .v5-about__top { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .v5-about__sig { width: min(100%, 420px); justify-self: end; }
+  .v5-about__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+}
+@media (max-width: 600px) {
+  /* two columns even on a phone: the facts are short, and stacked one per
+     row they ran to half a screen of mostly empty lines */
+  .v5-about__sig { width: min(100%, 340px); }
+  .v5-about__facts { margin-top: 32px; column-gap: 16px; row-gap: 22px; }
+  .v5-fact { padding-top: 12px; }
+  .v5-fact dt { font-size: 9.5px; letter-spacing: .16em; }
+  .v5-fact dd { margin-top: 8px; font-size: 15px; }
+  .v5-about__links { margin-top: 28px; }
+}
+
+/* ── act: work ───────────────────────────────────────────────────────────── */
+
+.v5-projects { padding-inline: 0; }
+.v5-projects > .v5-actHead { margin-inline: var(--gutter); }
+
+/* ── the project deck ───────────────────────────────────────────────────────────
+   One sticky pane per project, so the next one scrolls up over the last one
+   the way the page already wants to — no pinning, nothing rewritten, the
+   scrollbar still honest about how much page is left. Only the card layer
+   inside a pane is animated (Projects.jsx), and only on transform and opacity.
+   Below 1024px and on reduced motion the panes stop sticking and the same
+   cards read as a plain list.                                               */
+
+.v5-deck {
+  display: grid;
+  gap: 16px;
+  padding-inline: var(--gutter);
+}
+
+.v5-deck__item { position: relative; }
+
+.v5-deck__card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  /* Each card is its own sheet: the page's dark, tinted toward the
+     project's colour, so it never matches the ground behind it or the card
+     before it — otherwise a card stepping back has no edge to see. */
+  /* A card is always a dark sheet, whatever ground the page is on: the last
+     one shrinks away onto the light ground of the next act, and the page's
+     ink turns dark there. So every card keeps the night mood's set for
+     itself. */
+  --bg: #0d0c0b;  --bg-raise: #161513;  --bg-sink: #080807;
+  --line: rgba(238, 233, 224, 0.10);  --line-hi: rgba(238, 233, 224, 0.20);
+  --fg: #eee9e0;  --mute: rgba(238, 233, 224, 0.58);  --dim: rgba(238, 233, 224, 0.36);
+  --accent: #d9a77a;  --on-accent: #0d0c0b;
+  color: var(--fg);
+  --card-ground: color-mix(in srgb, var(--card-accent, var(--accent)) 14%, #121110);
+  border: 1px solid color-mix(in srgb, var(--card-accent, var(--accent)) 26%, transparent);
+  border-radius: 16px;
+  background: var(--card-ground);
+  /* a lit top edge, so the sheet reads as a surface rather than a hole */
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--card-accent, var(--accent)) 34%, transparent);
+}
+
+/* Sits above everything in the card and darkens the last one a little as it
+   shrinks away. Opacity on a solid fill, so it composites rather than
+   repaints. */
+.v5-deck__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  background: var(--bg-sink);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.v5-deck__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(22px, 3vh, 44px);
+  min-width: 0;
+  padding: clamp(26px, 4.4vh, 58px) clamp(24px, 3.4vw, 58px);
+}
+
+.v5-deck__meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.v5-deck__kind { color: var(--mute); }
+
+.v5-deck__name {
+  font-size: clamp(32px, 5.6vh, 60px);
+  line-height: .98;
+  letter-spacing: -.02em;
+}
+.v5-deck__sum {
+  margin-top: clamp(12px, 1.8vh, 20px);
+  max-width: 34ch;
+  font-size: clamp(15px, 2.1vh, 20px);
+  line-height: 1.5;
+  color: var(--mute);
+}
+
+.v5-deck__pts {
+  list-style: none;
+  margin-top: clamp(18px, 3vh, 34px);
+  display: grid;
+}
+.v5-deck__pts li {
+  padding: clamp(4px, .8vh, 7px) 0;
+  font-size: clamp(13px, 1.7vh, 15px);
+  line-height: 1.5;
+  color: var(--mute);
+}
+
+.v5-deck__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.v5-deck__tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.v5-deck__tags span {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--mute);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 11px;
+}
+.v5-deck__status {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--dim);
+  white-space: nowrap;
+}
+.v5-deck__status[data-live='true'] { color: var(--live); }
+
+/* The panel is the frame; the strip of screenshots lives inside it. */
+.v5-deck__media {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  padding: clamp(16px, 2.4vh, 34px);
+  background: color-mix(in srgb, var(--card-accent, var(--accent)) 6%, #080807);
+}
+
+/* The scroll room the last card recedes into. It is inside the stack, so the
+   last pane stays stuck to the top for the whole of it. */
+.v5-deck__tail { display: none; }
+
+@media (min-width: 1024px) {
+  .v5-deck { display: block; padding-inline: 0; }
+
+  .v5-deck__item {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+
+  .v5-deck__card {
+    height: 100%;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.28fr);
+    /* square while it fills the screen; Projects.jsx rounds it as it grows
+       in from a card and as it shrinks back into one */
+    border-radius: 0;
+    /* a lip, so an arriving sheet reads as being over the last one */
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--card-accent, var(--accent)) 34%, transparent),
+      0 -40px 90px rgba(0, 0, 0, .75);
+  }
+
+  /* the card fills the screen, so its top runs under the fixed nav (60px,
+     the same allowance the other full-height acts make): the text starts
+     below it */
+  .v5-deck__body { padding-top: calc(60px + clamp(20px, 3.4vh, 40px)); }
+
+  .v5-deck__tail { display: block; height: 100vh; }
+}
+
+/* Reduced motion keeps the cards and drops the stacking. */
+@media (prefers-reduced-motion: reduce) {
+  .v5-deck { display: grid; padding-inline: var(--gutter); }
+  .v5-deck__item { position: static; height: auto; }
+  /* a card in a list, not a screen: nothing runs under the nav */
+  .v5-deck__body { padding-top: clamp(26px, 4.4vh, 58px); }
+  .v5-deck__card {
+    border-radius: 18px;
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--card-accent, var(--accent)) 34%, transparent);
+  }
+  .v5-deck__tail { display: none; }
+}
+
+/* ── the opening ─────────────────────────────────────────────────────────────
+   One CSS clock, started by the first paint and needing no script to finish:
+
+     0      → 1.81s  the signature writes itself (per-stroke delays inline)
+     1.93s  → 2.35s  it draws back and fades
+     2.15s  → 2.80s  the ground lifts off the page
+     2.80s           the overlay is gone (script then removes the node)
+
+   The hero's entrance starts at --intro, timed into the lift, so the page
+   rises out from under the ground rather than appearing after it.        */
+
+/* The opening plays only when <html data-intro="play"> (set before the first
+   paint by app/layout.jsx, see introGate.js): a hard refresh or a first visit. Any
+   other load, a crawler, or a page with no script at all gets the page with
+   no opening and no entrance delay. */
+.v5 { --intro: 0s; }
+html[data-intro='play'] .v5 { --intro: 2.25s; }
+html[data-intro='play'] .v5[data-intro='skip'] { --intro: 0s; }
+
+.v5-intro { display: none; }
+html[data-intro='play'] .v5-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  animation: v5-introGone .01s linear 2.8s forwards;
+}
+.v5-intro__bg {
+  position: absolute;
+  inset: 0;
+  background: #0d0c0b;
+  animation: v5-fadeOut .65s cubic-bezier(.65, 0, .35, 1) 2.15s forwards;
+}
+.v5-intro__sig {
+  position: relative;
+  width: min(62vw, 560px);
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: #eee9e0;
+  /* the viewBox is 1280 wide rendered at ~560px, so the drawn weight is about
+     a third of this number — 3.2 came out hairline-thin on screen */
+  stroke-width: 5.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-origin: 50% 50%;
+  animation: v5-sigOut .42s cubic-bezier(.65, 0, .35, 1) 1.93s forwards;
+}
+.v5-intro__sig path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: v5-write var(--d) var(--t) linear forwards;
+}
+
+.v5-intro__skip {
+  position: absolute;
+  right: 22px;
+  bottom: 20px;
+  background: none;
+  border: 1px solid rgba(238, 233, 224, .18);
+  color: rgba(238, 233, 224, .58);
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-family: var(--ff-mono), monospace;
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color .25s ease, border-color .25s ease;
+  animation: v5-fadeOut .4s ease 2.15s forwards;
+}
+.v5-intro__skip:hover { color: #eee9e0; border-color: rgba(238, 233, 224, .4); }
+
+@keyframes v5-write    { to { stroke-dashoffset: 0; } }
+@keyframes v5-sigOut   { to { opacity: 0; transform: scale(.86); } }
+@keyframes v5-fadeOut  { to { opacity: 0; } }
+@keyframes v5-introGone { to { visibility: hidden; pointer-events: none; } }
+
+/* No scrolling under the opening, for exactly as long as it runs. An
+   animation rather than a plain rule, so the lock lets go on its own even if
+   the overlay node is never removed. */
+@keyframes v5-lock { from, to { overflow: hidden; } }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-intro='play']:has(.v5-intro) { animation: v5-lock 2.8s linear; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-intro] .v5-intro { display: none; }
+  html[data-intro] .v5 { --intro: 0s; }
+}
+
+/* ── scroll reveals ──────────────────────────────────────────────────────────
+   The hidden start state is gated behind [data-reveal-ready], which the
+   observer sets only once it is actually running. No script, old browser or a
+   thrown error all land on "content is visible", never on a blank page.     */
+
+.v5 [data-reveal-ready='true'] [data-reveal],
+.v5[data-reveal-ready='true'] [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .72s var(--ease), transform .72s var(--ease);
+}
+.v5 [data-reveal][data-in='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v5 [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
+
+/* ── project gallery ─────────────────────────────────────────────────────────
+   Native CSS scroll-snap. The browser runs the momentum and snapping on the
+   compositor, so it is smooth on touch for free and costs no animation frames;
+   with JS off it is still a usable swipeable strip.
+
+   Nothing here crops: a slide is a centred cell and the shot sits in it at
+   whatever shape it actually is, so the five screenshots of one project can
+   be five different sizes without any of them losing an edge.               */
+
+.v5-gal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+
+.v5-gal__track {
+  display: flex;
+  gap: 12px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.v5-gal__track::-webkit-scrollbar { display: none; }
+.v5-gal__track:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* One grid cell both children share, so the placeholder badge pins to the
+   corner of the shot rather than the corner of the empty slide. */
+.v5-gal__slide {
+  position: relative;
+  flex: 0 0 100%;
+  min-width: 0;
+  margin: 0;
+  scroll-snap-align: center;
+  display: grid;
+  grid-template-areas: 'shot';
+  place-items: center;
+}
+.v5-gal__slide > * { grid-area: shot; }
+.v5-gal__slide img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-raise);
+  user-select: none;
+}
+
+.v5-gal__ph {
+  /* the shot is centred in the cell, so the badge sits with the counter
+     rather than floating in the panel's empty top corner */
+  align-self: end;
+  justify-self: start;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--mute);
+  background: rgba(10,10,11,.78);
+  border: 1px solid var(--line-hi);
+  padding: 5px 9px;
+  border-radius: 999px;
+}
+
+.v5-gal__bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+}
+.v5-gal__count {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .18em;
+  color: var(--fg);
+}
+.v5-gal__count i { color: var(--dim); font-style: normal; }
+.v5-gal__btns { display: flex; gap: 8px; }
+.v5-gal__btns button {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line-hi);
+  background: transparent;
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color .25s var(--ease), border-color .25s var(--ease),
+              opacity .25s var(--ease);
+}
+.v5-gal__btns button:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.v5-gal__btns button:disabled { opacity: .3; cursor: default; }
+
+/* ── act: process ────────────────────────────────────────────────────────── */
+
+/* Three cards by default — side by side, then stacked on narrow screens.
+   With the script running on a wide screen the act becomes a pinned stage
+   ([data-stretch='live']): the heading top left, the note bottom left, and
+   the cards to the right, each clipped to a shape that stretches with the
+   scroll (Process.jsx, stretch.js). */
+
+.v5-proc__stage {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(12px, 1.4vw, 24px);
+  row-gap: clamp(28px, 5vh, 56px);
+}
+.v5-proc__title {
+  grid-column: 1 / 6;
+  font-size: clamp(32px, 4.4vw, 62px);
+  font-weight: 400;
+  line-height: .98;
+  letter-spacing: -.035em;
+}
+.v5-proc__title em { font-style: normal; color: var(--mute); }
+.v5-proc__note {
+  grid-column: 1 / 5;
+  grid-row: 3;
+  max-width: 30ch;
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--mute);
+}
+.v5-proc__note span { color: var(--fg); }
+
+.v5-proc__row {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: clamp(12px, 1.4vw, 24px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.v5-proc__item {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  min-width: 0;
+}
+
+.v5-proc__tile {
+  position: relative;
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.v5-proc__tile--plus   { background: var(--fg); color: var(--bg); }
+.v5-proc__tile--star   { background: var(--accent); color: var(--on-accent); }
+.v5-proc__tile--circle { background: color-mix(in srgb, var(--fg) 12%, var(--bg)); color: var(--fg); }
+
+.v5-proc__meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  height: 100%;
+  padding: clamp(16px, 1.4vw, 22px);
+}
+.v5-proc__k {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  opacity: .7;
+}
+/* the title, then what it means: a heading reads before its paragraph */
+.v5-proc__t {
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.v5-proc__d {
+  max-width: 34ch;
+  margin-top: 10px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  opacity: .75;
+  text-wrap: pretty;
+}
+
+@media (max-width: 859px) {
+  .v5-proc__title, .v5-proc__note { grid-column: 1 / -1; }
+  .v5-proc__note { grid-row: auto; }
+  .v5-proc__row { flex-direction: column; }
+  .v5-proc__meta { gap: 36px; }
+}
+
+/* the pinned stage */
+.v5-proc[data-stretch='live'] {
+  padding-block: 0;
+  height: calc(100vh + 150vh);
+  height: calc(100svh + 150vh);
+}
+.v5-proc[data-stretch='live'] .v5-proc__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  grid-template-rows: minmax(0, 1fr);
+  /* clear of the nav above, a margin's worth below */
+  padding-top: calc(60px + clamp(20px, 3.4vh, 40px));
+  padding-bottom: clamp(20px, 3.4vh, 40px);
+  overflow: hidden;
+}
+.v5-proc[data-stretch='live'] .v5-proc__title { grid-column: 1 / 5; grid-row: 1; align-self: start; font-size: clamp(32px, 3.2vw, 50px); }
+.v5-proc[data-stretch='live'] .v5-proc__note  { grid-column: 1 / 4; grid-row: 1; align-self: end; }
+.v5-proc[data-stretch='live'] .v5-proc__row   { grid-column: 5 / -1; grid-row: 1; min-height: 0; }
+.v5-proc[data-stretch='live'] .v5-proc__tile {
+  height: 86%;
+  border-radius: 0;
+  /* the script clips it to its shape from here; until the first frame is
+     drawn it shows nothing rather than a flash of the full card */
+  clip-path: inset(50%);
+}
+/* the step's name, centred in the resting mark */
+/* on the pinned stage the travelling name in the middle replaces the label at
+   the card's corner */
+.v5-proc[data-stretch='live'] .v5-proc__k { visibility: hidden; }
+.v5-proc__center { display: none; }
+.v5-proc[data-stretch='live'] .v5-proc__center {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  will-change: transform;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  pointer-events: none;
+  /* tracking trails the last letter; balance it so the word sits centred */
+  padding-left: .22em;
+}
+/* On the stage the card's text is one group in the middle of the card,
+   centred on the shape's axis like the shapes themselves: the name (which
+   travels here from the middle of the resting mark), the title, the
+   paragraph. The hidden label keeps the name's place in that group. */
+.v5-proc[data-stretch='live'] .v5-proc__meta {
+  position: absolute;
+  inset: var(--end, 0) 0;
+  height: auto;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(16px, 2.2vh, 24px);
+  padding-inline: clamp(22px, 2.2vw, 36px);
+  text-align: center;
+}
+.v5-proc[data-stretch='live'] .v5-proc__k {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .22em;
+  line-height: 1;
+}
+.v5-proc[data-stretch='live'] .v5-proc__text { max-width: 30ch; }
+.v5-proc[data-stretch='live'] .v5-proc__t { font-size: clamp(22px, 1.9vw, 30px); }
+.v5-proc[data-stretch='live'] .v5-proc__d {
+  margin: 14px auto 0;
+  font-size: clamp(14px, 1vw, 15.5px);
+}
+
+/* ── act: the tools ──────────────────────────────────────────────────────────
+   A stage the height of the screen: the heading top left, the tabs at the
+   foot, and the bubbles filling the right.
+   The bubbles are placed by Stack.jsx (bubbles.js packs them); until it has
+   run ([data-live] missing) the first group shows as a plain row of them.  */
+
+.v5-tools {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto 1fr auto;
+  column-gap: clamp(12px, 1.4vw, 24px);
+  row-gap: clamp(20px, 3vh, 32px);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: calc(60px + clamp(20px, 3.4vh, 40px)) clamp(24px, 4vh, 48px);
+}
+
+.v5-tools__title {
+  grid-column: 1 / 5;
+  grid-row: 1;
+  font-size: clamp(32px, 3.2vw, 50px);
+  font-weight: 400;
+  line-height: .98;
+  letter-spacing: -.035em;
+}
+.v5-tools__title em { font-style: normal; color: var(--mute); }
+
+.v5-tools__tabs {
+  grid-column: 1 / 4;
+  grid-row: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.v5-tools__tab {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 16px;
+  margin-left: -16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dim);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -.02em;
+  cursor: pointer;
+  transition: background-color .35s var(--ease), color .35s var(--ease);
+}
+.v5-tools__tab:hover { background: var(--bg-sink); color: var(--fg); }
+.v5-tools__tab[aria-selected='true'] { background: var(--fg); color: var(--bg); }
+.v5-tools__tab:focus-visible { outline: 1px solid var(--line-hi); outline-offset: 2px; }
+
+.v5-tools__field {
+  grid-column: 5 / -1;
+  grid-row: 1 / -1;
+  position: relative;
+  min-height: 420px;
+}
+
+.v5-bubble {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--box, 200px);
+  height: var(--box, 200px);
+  margin: calc(var(--box, 200px) / -2) 0 0 calc(var(--box, 200px) / -2);
+  border-radius: 50%;
+  visibility: hidden;
+}
+.v5-bubble__inner {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.v5-bubble--mark .v5-bubble__inner { background: color-mix(in srgb, #fff 72%, var(--bg)); }
+.v5-bubble--mark img { width: 46%; height: 46%; object-fit: contain; transition: transform .45s var(--ease); }
+/* a mark says what it is on hover: the icon lifts and the name comes up under it */
+.v5-bubble__name {
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  max-width: 80%;
+  transform: translate(-50%, 30%);
+  opacity: 0;
+  font-size: calc(var(--box, 200px) * .085);
+  font-weight: 500;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+  color: var(--fg);
+  pointer-events: none;
+  transition: opacity .3s var(--ease), transform .45s var(--ease);
+}
+.v5-bubble--mark .v5-bubble__inner { position: relative; }
+.v5-bubble--mark:hover img { transform: translateY(-12%) scale(.88); }
+.v5-bubble--mark:hover .v5-bubble__name { opacity: 1; transform: translate(-50%, 0); }
+.v5-bubble--ink .v5-bubble__inner    { background: var(--fg); color: var(--bg); }
+.v5-bubble--accent .v5-bubble__inner { background: var(--accent); color: var(--on-accent); }
+.v5-bubble--stone .v5-bubble__inner  { background: var(--bg-sink); color: var(--fg); }
+.v5-bubble__word {
+  max-width: 72%;
+  /* sized off the bubble, so the word scales with it */
+  font-size: calc(var(--box, 200px) * .12);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -.03em;
+  text-align: center;
+}
+
+/* before the script has placed them: the first group as a plain row */
+.v5-tools__field:not([data-live]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 10px;
+}
+.v5-tools__field:not([data-live]) .v5-bubble {
+  position: relative;
+  margin: 0;
+  width: 96px;
+  height: 96px;
+  visibility: visible;
+  --box: 96px;
+}
+.v5-tools__field:not([data-live]) .v5-bubble:not([data-first]) { display: none; }
+
+@media (max-width: 859px) {
+  .v5-tools {
+    grid-template-rows: none;
+    min-height: 0;
+    padding-block: var(--act-pad);
+  }
+  .v5-tools__title, .v5-tools__tabs, .v5-tools__field {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .v5-tools__tabs { flex-direction: row; flex-wrap: wrap; gap: 4px; }
+  .v5-tools__tab { margin-left: 0; height: 36px; padding: 0 14px; font-size: 14px; }
+  .v5-tools__field { min-height: 0; height: min(118vw, 560px); }
+}
+
+/* ── act: proof ──────────────────────────────────────────────────────────── */
+
+.v5-train {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(22px, 4vw, 56px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: clamp(16px, 2vw, 24px) clamp(20px, 2.8vw, 32px);
+  background: var(--bg-raise);
+  margin-bottom: clamp(16px, 2.4vh, 28px);
+}
+/* the card sits closer under the heading than an act's content usually does */
+.v5-actHead:has(+ .v5-train) { margin-bottom: clamp(24px, 4vh, 44px); }
+.v5-train__when {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.v5-train h3 { font-size: clamp(22px, 2.6vw, 30px); margin-top: 8px; letter-spacing: -.025em; }
+.v5-train__org {
+  display: inline-block;
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  border: 1px solid var(--line-hi);
+  border-radius: 999px;
+  padding: 5px 12px;
+  color: var(--mute);
+}
+.v5-train p { font-size: 15.5px; line-height: 1.65; color: var(--mute); }
+
+.v5-certs { display: grid; gap: 0; }
+.v5-cert {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr) auto;
+  gap: clamp(14px, 2.4vw, 32px);
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  transition: background-color .3s var(--ease);
+}
+/* hovering one row sets the others back, so the eye lands on the one the
+   certificate beside the cursor belongs to */
+.v5-cert > * { transition: opacity .3s var(--ease); }
+.v5-certs[data-hovering] .v5-cert:not([data-active]) > * { opacity: .35; }
+.v5-cert:last-child { border-bottom: 0; }
+.v5-cert__issuer {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.v5-cert__t { font-size: clamp(16px, 1.9vw, 19px); font-weight: 500; letter-spacing: -.015em; }
+.v5-cert__d { font-size: 13.5px; color: var(--mute); margin-top: 5px; line-height: 1.5; max-width: 62ch; }
+.v5-cert__note {
+  display: inline-block;
+  margin-left: 9px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--on-accent);
+  background: var(--accent);
+  border-radius: 3px;
+  padding: 3px 6px;
+  vertical-align: middle;
+}
+.v5-cert__right { text-align: right; display: grid; gap: 8px; justify-items: end; }
+.v5-cert__date {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .12em;
+  color: var(--dim);
+  white-space: nowrap;
+}
+
+/* The certificate itself, riding beside the cursor while a row is hovered.
+   Fixed to the screen and moved by transform only (Proof.jsx); never shown
+   where there is no hover. */
+.v5-cert__peek {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 90;
+  width: clamp(280px, 26vw, 400px);
+  aspect-ratio: 3 / 2;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line), 0 28px 60px -18px rgba(0, 0, 0, .35);
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transform-origin: center;
+}
+.v5-cert__peek img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity .25s var(--ease);
+}
+.v5-cert__peek img[data-on] { opacity: 1; }
+@media (hover: none), (pointer: coarse) {
+  .v5-cert__peek { display: none; }
+}
+
+@media (max-width: 859px) {
+  .v5-train { grid-template-columns: 1fr; }
+  .v5-cert { grid-template-columns: 1fr; gap: 8px; }
+  .v5-cert__right { text-align: left; justify-items: start; }
+}
+
+/* ── about: currently ────────────────────────────────────────────────────────
+   The P.S. under the signature in the about act. */
+
+.v5-now {
+  margin-top: clamp(36px, 6vh, 64px);
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 40px);
+  flex-wrap: wrap;
+}
+.v5-now__k {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.v5-now__line {
+  font-size: clamp(20px, 2.8vw, 32px);
+  letter-spacing: -.025em;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+/* the rotating word sits in a clipped box and cycles on a CSS keyframe —
+   no scroll listener, no JS, pauses under reduced motion */
+.v5-now__wheel {
+  display: inline-block;
+  height: 1.16em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.v5-now__wheel ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  animation: v5-wheel 12s steps(1, end) infinite;
+}
+.v5-now__wheel li { height: 1.16em; line-height: 1.16em; color: var(--accent); white-space: nowrap; }
+@keyframes v5-wheel {
+  0%, 22%   { transform: translateY(0); }
+  25%, 47%  { transform: translateY(-1.16em); }
+  50%, 72%  { transform: translateY(-2.32em); }
+  75%, 97%  { transform: translateY(-3.48em); }
+  100%      { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v5-now__wheel { height: auto; }
+  .v5-now__wheel ul { animation: none; }
+  .v5-now__wheel li:not(:first-child) { display: none; }
+}
+
+/* ── act: contact ────────────────────────────────────────────────────────── */
+
+/* shown only when the clipboard is unavailable */
+.v5-contact__fail { font-size: 14.5px; color: var(--mute); margin-top: 12px; line-height: 1.6; }
+
+.v5-contact__grid {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: clamp(30px, 5vw, 72px);
+  align-items: start;
+}
+.v5-chan { list-style: none; display: grid; gap: 0; margin-top: 28px; }
+.v5-chan li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 0;
+  flex-wrap: wrap;
+}
+.v5-chan li + li { border-top: 1px solid var(--line); }
+.v5-chan__k {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--dim);
+  width: 74px;
+  flex: none;
+}
+.v5-chan__v { font-size: 15.5px; color: var(--fg); }
+.v5-copy {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: none;
+  border: 1px solid var(--line-hi);
+  border-radius: 999px;
+  color: var(--mute);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  padding: 7px 13px;
+  cursor: pointer;
+  transition: color .25s var(--ease), border-color .25s var(--ease);
+}
+.v5-copy:hover { color: var(--fg); border-color: var(--mute); }
+.v5-copy[data-done='true'] { color: var(--live); border-color: rgba(43,214,123,.4); }
+
+/* dark overrides for the existing fill-in-the-blanks composer */
+.v5 .madlib-roles { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
+.v5 .madlib-role {
+  background: transparent;
+  border: 1px solid var(--line-hi);
+  color: var(--mute);
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-family: var(--display);
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: color .25s var(--ease), border-color .25s var(--ease), background-color .25s var(--ease);
+}
+.v5 .madlib-role:hover { color: var(--fg); border-color: var(--mute); }
+.v5 .madlib-role[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.v5 .madlib-sentence {
+  font-size: clamp(17px, 2.1vw, 22px);
+  line-height: 2.1;
+  color: var(--mute);
+}
+.v5 .madlib-blank { position: relative; display: inline-block; }
+.v5 .madlib-blank-sizer {
+  visibility: hidden;
+  white-space: pre;
+  font: inherit;
+  padding-inline: 2px;
+}
+.v5 .madlib-blank-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line-hi);
+  color: var(--accent);
+  font: inherit;
+  padding: 0 2px;
+  outline: none;
+  transition: border-color .25s var(--ease);
+}
+.v5 .madlib-blank-input::placeholder { color: var(--dim); }
+.v5 .madlib-blank-input:focus { border-bottom-color: var(--accent); }
+.v5 .madlib-actions { display: flex; align-items: center; gap: 16px; margin-top: 30px; flex-wrap: wrap; }
+.v5 .madlib-send {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--fg);
+  color: var(--bg);
+  border: 0;
+  border-radius: 999px;
+  padding: 15px 28px;
+  font-family: var(--display);
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .25s var(--ease);
+}
+.v5 .madlib-send:hover { background: color-mix(in srgb, var(--fg) 84%, var(--bg)); }
+.v5 .madlib-status { font-size: 13.5px; color: var(--mute); }
+.v5 .visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 859px) {
+  .v5-contact__grid { grid-template-columns: 1fr; }
+}
+
+/* ── footer: the one card left standing ─────────────────────────────────── */
+
+/* Seated on the bottom edge — the nav's shape the other way up: rounded where
+   it faces the page, flared where it meets the screen, a hairline running on
+   to each side, and the mountain carried into the curve because the mask cuts
+   the photo itself. No margin below: the page ends on the card. */
+.v5-footer {
+  margin: clamp(28px, 5vh, 64px) 0 0;
+  padding-inline: var(--gutter);
+  --shape:
+    linear-gradient(#000 0 0) var(--gutter) 100% / calc(100% - 2 * var(--gutter)) calc(100% - var(--corner) + 1px) no-repeat,
+    linear-gradient(#000 0 0) 50% 0 / calc(100% - 2 * var(--gutter) - 2 * var(--corner) + 4px) var(--corner) no-repeat,
+    var(--corner-foot-l) var(--gutter) 0 / var(--corner) var(--corner) no-repeat,
+    var(--corner-foot-r) calc(100% - var(--gutter)) 0 / var(--corner) var(--corner) no-repeat,
+    var(--fillet-foot-l) calc(var(--gutter) - var(--flare)) calc(100% - var(--edge) + 1px) / calc(var(--flare) + 1px) calc(var(--flare) + 1px) no-repeat,
+    var(--fillet-foot-r) calc(100% - var(--gutter) + var(--flare)) calc(100% - var(--edge) + 1px) / calc(var(--flare) + 1px) calc(var(--flare) + 1px) no-repeat,
+    linear-gradient(#000 0 0) 0 100% / 100% var(--edge) no-repeat;
+  -webkit-mask: var(--shape);
+  mask: var(--shape);
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+}
+/* the mountain, in black and white and a touch lifted, with no shade over
+   it; on its own layer so the filter touches the photo, never the signature
+   or the links over it */
+.v5-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url('/night-range-v4.webp');
+  background-size: cover;
+  background-position: center 62%;
+  filter: grayscale(1) brightness(1.15);
+  pointer-events: none;
+}
+.v5-footer__sig { padding: clamp(26px, 5vw, 56px) clamp(20px, 4vw, 48px) 0; }
+.v5-footer__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 22px clamp(20px, 4vw, 48px) 26px;
+  border-top: 1px solid rgba(244,244,242,.12);
+  margin-top: clamp(14px, 3vw, 28px);
+}
+.v5-footer__who { font-size: 14px; color: #cfd6e2; line-height: 1.55; }
+.v5-footer__who small { display: block; color: #8d98ab; font-size: 12.5px; margin-top: 3px; }
+.v5-footer__links { display: flex; gap: 22px; flex-wrap: wrap; }
+.v5-footer__links a {
+  font-size: 13.5px;
+  color: #cfd6e2;
+  position: relative;
+  padding-bottom: 2px;
+  transition: color .25s var(--ease);
+}
+.v5-footer__links a:hover { color: #fff; }
+.v5-footer__links a::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .35s var(--ease);
+}
+.v5-footer__links a:hover::after { transform: scaleX(1); }
+.v5-footer__top {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(244,244,242,.25);
+  display: grid;
+  place-items: center;
+  color: #e8edf5;
+  transition: background-color .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease);
+}
+.v5-footer__top:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+/* the dot-matrix wordmark canvas (Footer.jsx draws it in this colour) */
+.v5-footer__dots {
+  display: block;
+  width: 100%;
+  height: clamp(110px, 20vw, 230px);
+  margin: 0 auto;
+  color: #e9eef7;
+  opacity: .55;
+  cursor: crosshair;
+}
+

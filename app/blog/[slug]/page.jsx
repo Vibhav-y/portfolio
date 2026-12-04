@@ -1,12 +1,15 @@
 import 'katex/dist/katex.min.css'
 
+import Link from 'next/link'
 import {
   getAllPosts,
   getPostBySlug,
   getAdjacentPosts,
   formatDate,
 } from '../../../lib/blog'
-import BlogShell from '../../../components/blog/BlogShell'
+import BlogChrome from '../../../components/blog/BlogChrome'
+import Contents from '../../../components/blog/Contents'
+import CoverMedia from '../../../components/blog/CoverMedia'
 
 export const dynamicParams = false
 
@@ -23,7 +26,14 @@ export async function generateMetadata({ params }) {
   return {
     title: `${meta.title} — Vibhav Yadav`,
     description: meta.summary,
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      types: {
+        'application/rss+xml': 'https://vibhavy.dev/blog/rss.xml',
+        // the post as plain Markdown (scripts/build-agent-files.mjs)
+        'text/markdown': `${url}.md`,
+      },
+    },
     openGraph: {
       type: 'article',
       url,
@@ -31,10 +41,11 @@ export async function generateMetadata({ params }) {
       description: meta.summary,
       publishedTime: meta.date,
       authors: [meta.author],
-      ...(meta.cover ? { images: [{ url: meta.cover }] } : {}),
+      tags: meta.tags,
+      ...(meta.ogImage ? { images: [{ url: meta.ogImage, width: 1200, height: 630 }] } : {}),
     },
     twitter: {
-      card: meta.cover ? 'summary_large_image' : 'summary',
+      card: meta.ogImage ? 'summary_large_image' : 'summary',
       title: meta.title,
       description: meta.summary,
     },
@@ -43,68 +54,99 @@ export async function generateMetadata({ params }) {
 
 export default async function PostPage({ params }) {
   const { slug } = await params
-  const { meta } = getPostBySlug(slug)
-  const { prev, next } = getAdjacentPosts(slug)
+  const { meta, headings } = getPostBySlug(slug)
+  const sections = headings.filter((h) => h.depth === 2)
+  const { prev: newer, next: older } = getAdjacentPosts(slug)
   // Turbopack compiles every content/blog/*.mdx into a module at build time;
   // the dynamic specifier resolves to the one matching this slug.
   const { default: PostBody } = await import(`../../../content/blog/${slug}.mdx`)
 
   return (
-    <BlogShell>
-      <main className="blog-post" id="blog-main">
-        <article>
-          <header className="blog-post__head">
-            <a href="/blog" className="blog-post__back">← Back to the notebook</a>
-            <div className="blog-post__tags">
-              {meta.tags.map((t) => (
-                <span key={t}>{t}</span>
-              ))}
-            </div>
-            <h1>{meta.title}</h1>
-            {meta.summary && <p className="blog-post__summary">{meta.summary}</p>}
-            <div className="blog-post__byline">
-              <span>{meta.author}</span>
-              <span aria-hidden="true">·</span>
-              <time dateTime={meta.date}>{formatDate(meta.date)}</time>
-              <span aria-hidden="true">·</span>
-              <span>{meta.readingTime} min read</span>
+    <BlogChrome>
+      {/* how far through the text the reader is: a hairline along the top
+          edge, driven by the article's own scroll timeline (blog.css) */}
+      <div className="v5b-progress" aria-hidden="true" />
+
+      <main id="blog-main" className="v5b-post">
+        <article className="v5b-post__grid">
+          {/* the way back to the list, in the left margin on wide screens;
+              narrower ones have "/ Blog" in the nav for the same job */}
+          <nav className="v5b-post__back" aria-label="Blog">
+            <Link href="/blog" className="v5b-back">
+              <span aria-hidden="true">&larr;</span> All posts
+            </Link>
+          </nav>
+
+          <header className="v5b-head" id="top">
+            <h1 className="v5b-head__title">{meta.title}</h1>
+            {meta.summary ? <p className="v5b-head__summary">{meta.summary}</p> : null}
+            <div className="v5b-byline">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/profile-denim-240.webp" alt="" width="36" height="36" />
+              <span>
+                <span className="v5b-byline__name">{meta.author}</span>
+                {meta.tags.length ? (
+                  <span className="v5b-byline__tags">{meta.tags.join(' · ')}</span>
+                ) : null}
+              </span>
+              <p className="v5b-head__meta">
+                <time dateTime={meta.date}>{formatDate(meta.date)}</time>
+                <span aria-hidden="true">&middot;</span>
+                <span>{meta.readingTime} min read</span>
+              </p>
             </div>
           </header>
 
-          {meta.cover && (
-            <div className="blog-post__cover">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={meta.cover} alt="" />
-            </div>
-          )}
+          {sections.length > 1 ? (
+            <aside className="v5b-post__side">
+              <Contents headings={sections} minutes={meta.readingTime} />
+            </aside>
+          ) : null}
 
-          <div className="blog-prose">
+          <div className="v5b-prose">
+            {meta.cover ? (
+              <figure className="v5b-cover">
+                <CoverMedia
+                  src={meta.cover}
+                  srcLight={meta.coverLight}
+                  poster={meta.coverPoster}
+                  posterLight={meta.coverPosterLight}
+                  eager
+                />
+              </figure>
+            ) : null}
             <PostBody />
           </div>
-          <div className="blog-endnote"><span aria-hidden="true">✳</span><p>One more page in the notebook.<br/><em>Thanks for reading.</em></p><a href="mailto:vibhavydm@gmail.com">Have a thought? Say hello ↗</a></div>
-        </article>
 
-        {(prev || next) && (
-          <nav className="blog-post__nav" aria-label="More posts">
-            {prev ? (
-              <a href={`/blog/${prev.slug}`} className="blog-post__navcard">
-                <span className="mono-label">← NEWER</span>
-                <strong>{prev.meta.title}</strong>
+          <footer className="v5b-end">
+            <p className="v5b-end__note">
+              Thanks for reading. If something here is wrong, or you&rsquo;d
+              have done it differently,{' '}
+              <a href={`mailto:vibhavydm@gmail.com?subject=${encodeURIComponent(`Re: ${meta.title}`)}`}>
+                write to me
               </a>
-            ) : (
-              <span />
-            )}
-            {next ? (
-              <a href={`/blog/${next.slug}`} className="blog-post__navcard blog-post__navcard--right">
-                <span className="mono-label">OLDER →</span>
-                <strong>{next.meta.title}</strong>
-              </a>
-            ) : (
-              <span />
-            )}
-          </nav>
-        )}
+              .
+            </p>
+
+            {newer || older ? (
+              <nav className="v5b-pager" aria-label="More posts">
+                {older ? (
+                  <Link href={`/blog/${older.slug}`} className="v5b-pager__link">
+                    <span className="v5b-pager__dir">&larr; Older</span>
+                    <span className="v5b-pager__title">{older.meta.title}</span>
+                  </Link>
+                ) : <span />}
+                {newer ? (
+                  <Link href={`/blog/${newer.slug}`} className="v5b-pager__link v5b-pager__link--next">
+                    <span className="v5b-pager__dir">Newer &rarr;</span>
+                    <span className="v5b-pager__title">{newer.meta.title}</span>
+                  </Link>
+                ) : null}
+              </nav>
+            ) : null}
+          </footer>
+        </article>
       </main>
-    </BlogShell>
+    </BlogChrome>
   )
 }

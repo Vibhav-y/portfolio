@@ -1,17 +1,10 @@
-'use client'
-
-import { motion } from 'framer-motion'
-
-// Re-mounts on every route change, so it doubles as a lightweight page
-// transition — content fades/slides up as you move between / and /projects.
+// Re-mounts on every route change, so the CSS animation below doubles as a
+// lightweight page transition.
+//
+// This used to wrap children in a framer-motion element that animated to
+// opacity 1 / y 0 / scale 1 with `initial={false}` — i.e. to the values they
+// already had. It rendered nothing visible and pulled the whole animation
+// library into every route's bundle. A keyframe does the same job for free.
 export default function Template({ children }) {
-  return (
-    <motion.div
-      initial={false}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
-  )
+  return <div className="route-fade">{children}</div>
 }

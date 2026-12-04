@@ -27,7 +27,7 @@ const withMDX = createMDX({
       'rehype-slug',
       ['rehype-autolink-headings', { behavior: 'wrap' }],
       'rehype-katex',
-      ['rehype-pretty-code', { theme: 'github-light', keepBackground: false, defaultLang: 'plaintext' }],
+      ['rehype-pretty-code', { theme: 'vesper', keepBackground: false, defaultLang: 'plaintext' }],
     ].map(resolvePlugin),
   },
 })

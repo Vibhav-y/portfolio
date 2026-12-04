@@ -1,5 +1,6 @@
-// Component map handed to <MDXRemote>. Custom components are available by name
-// inside every .mdx post; the tag overrides restyle plain markdown output.
+// Component map for every compiled .mdx post (see mdx-components.js). Custom
+// components are available by name inside a post; the tag overrides restyle
+// plain markdown output.
 import Figure from './Figure'
 import Callout from './Callout'
 import Chart from './Chart'
@@ -23,6 +24,16 @@ function MdImg({ src, alt }) {
   return <Figure src={src} alt={alt} caption={alt} />
 }
 
+// Tables scroll sideways inside their own frame on a narrow screen instead of
+// pushing the page wider than the phone.
+function Table(props) {
+  return (
+    <div className="v5b-table" tabIndex={0} role="region" aria-label="Table">
+      <table {...props} />
+    </div>
+  )
+}
+
 export const mdxComponents = {
   // custom components usable directly in MDX
   Figure,
@@ -32,4 +43,5 @@ export const mdxComponents = {
   a: Anchor,
   img: MdImg,
   pre: Pre,
+  table: Table,
 }

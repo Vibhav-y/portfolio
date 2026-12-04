@@ -2,3 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://vibhavy.dev/sitemap.xml
+
+# Plain-Markdown versions of every page, for language models:
+# https://vibhavy.dev/llms.txt

@@ -1,5 +1,5 @@
-import Playground from '../components/Playground'
+import Home from '../components/home/Home'
 
-export default function Home() {
-  return <Playground />
+export default function Page() {
+  return <Home />
 }

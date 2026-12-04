@@ -1,0 +1,1760 @@
+# Vibhav Yadav
+
+I build AI agents, desktop software and real-time systems, across the whole
+stack.
+
+I'm a final-year Computer Science student at Lovely Professional University.
+My favourite part of the work is the moment a messy idea becomes something you
+can actually use.
+
+- Résumé: https://vibhavy.dev/resume/general%20cv.pdf
+- GitHub: https://github.com/Vibhav-y
+- LinkedIn: https://www.linkedin.com/in/vibhav-yadav/
+- Email: vibhavydm@gmail.com
+
+## About
+
+Make it work, then make it feel good: the empty states, the error copy, the
+hundred milliseconds before a thing responds.
+
+Currently going down the rabbit hole on RAG pipelines, retrieval quality,
+developer tooling and data structures.
+
+- Learned by needing: CRDTs, libgit2 bindings and agent loops
+- Likes: robust backends, and interfaces with personality
+- Certified: Cloud Computing, IIT Kharagpur (Elite)
+- Rated: five stars in Java and Python on HackerRank
+
+## Projects
+
+Three things I built because I wanted them to exist.
+
+### AudienceOS
+
+An AI-native CRM where every campaign begins as a single sentence.
+
+- Status: In Development (2025 to present)
+- Stack: Next.js, PostgreSQL, AI, Analytics
+- Area: AI & agents
+
+AudienceOS is an AI-native customer relationship platform. You describe the outcome you want in plain language and it finds the audience, chooses the channel, writes the message, and presents a complete proposal — nothing is sent until you approve it, and every rupee of revenue is traced back to its source. Audience data from across channels is unified into a single queryable layer so you act on who your audience actually is instead of guessing.
+
+The hard part: Letting an agent plan a whole campaign without letting it send one. It finds the audience, picks the channel and writes the message, then stops at an approval gate — and every rupee of revenue is traced back to where it came from.
+
+Features:
+- Describe a goal in a sentence, get a full campaign proposal
+- Human-in-the-loop — nothing sends without your approval
+- Unified audience profiles across channels
+- Segment builder with live counts
+- Revenue attribution traced back to source
+- AI-assisted insights and summaries
+
+Under the hood:
+- Single queryable audience data layer
+- Agentic campaign planning with approval gates
+- End-to-end revenue attribution
+
+### GitTool
+
+A cross-platform desktop client that makes complex Git operations visual.
+
+- Status: In Development (2024 to present)
+- Stack: Electron, TypeScript, Git, Node.js
+- Area: Native desktop
+- Source: https://github.com/Vibhav-y/GitTool
+
+GitTool is a cross-platform desktop client that wraps the messy parts of Git in a visual interface — branch graphs, side-by-side and inline diffs, stash management, conflict resolution, and interactive rebase. Built with Electron + TypeScript, the same UI ships natively on macOS, Windows, and Linux. The repo layer uses libgit2 bindings for performance, and a file-watcher keeps the UI reactive to external changes so the view never goes stale.
+
+The hard part: Making the worst parts of Git — rebases, conflicts, stashes — something you can see, without shelling out to git. Repo operations go through libgit2 bindings, and a file watcher keeps the view current when you commit from the terminal.
+
+Features:
+- Visual branch graph with drag-to-merge and rebase
+- Side-by-side and inline diff views with syntax highlighting
+- Stash manager with named, browsable stashes
+- One-click staging by file, hunk, or individual line
+- Conflict resolution UI with three-way merge view
+- Interactive rebase editor (reword / squash / drop)
+
+Under the hood:
+- libgit2 bindings — fast repo ops, no shelling out to `git`
+- File-system watcher keeps the UI reactive to external commits
+- Theme system with mono fonts and light/dark/system modes
+
+### Jottr Workspace
+
+A Notion-like collaborative workspace built for zero-friction teamwork.
+
+- Status: Live (2024 to present)
+- Stack: Next.js, Yjs, Supabase, PostgreSQL
+- Area: Real-time sync
+
+Jottr is a collaborative knowledge workspace built around CRDTs so multiple writers can edit the same document without conflicts, locks, or stale snapshots. The editor maintains a local copy of state via Yjs, applies operations optimistically, and reconciles with peers as they come online — including users who have been editing offline. Auth, persistence, and access control all run through Supabase, with Postgres row-level security enforcing per-document permissions at the database layer instead of a fragile middleware tier.
+
+The hard part: Several people editing one document, some of them offline, and nobody losing a word. Yjs CRDTs merge the edits as peers come back online, and Postgres row-level security decides who may read them.
+
+Features:
+- Real-time multi-cursor editing with awareness presence
+- Offline-first — local edits queue and merge on reconnect
+- Block-based editor (headings, lists, code, tables, embeds)
+- Nested workspaces and pages with drag-to-reorder hierarchy
+- Public/private sharing with per-role access control
+- Markdown import + export, with copy-as-rich-text
+
+Under the hood:
+- Yjs CRDT layer + Supabase Realtime for transport
+- Row-level security: auth enforced in Postgres, not the API
+- Lightweight presence sync built on Yjs awareness protocol
+
+## How I work
+
+1. Scope: start with the problem. Map the journey, name the constraints, and
+   decide what a useful first version actually has to do. Most of what I cut,
+   I cut here.
+2. Build: make the system tangible. Connect interface, data and business logic
+   in one working slice. A thing that runs end to end tells you more in a day
+   than a plan tells you in a week.
+3. Finish: care for the last mile. Edge cases, performance, interaction
+   detail. Keep simplifying until it stops feeling like software and starts
+   feeling obvious.
+
+## Tools
+
+- Languages: TypeScript, JavaScript, Python, Java, SQL
+- Frontend: React, Next.js, Tailwind, HTML, CSS, TypeScript, JavaScript
+- Backend: Node.js, Express, REST APIs, Supabase, TypeScript
+- Data: PostgreSQL, MongoDB, Supabase, SQL
+- Desktop and systems: Electron, Git, Node.js
+- AI: RAG pipelines, agent loops, retrieval quality, embeddings
+- Foundations: data structures, algorithms, cloud computing, networks
+
+## Training and certificates
+
+Full-Stack and DSA Training, W3Grads (June to July 2025). Built end-to-end
+applications with React, Node.js, Express and MongoDB, and spent the rest of
+it on the foundations: algorithms, databases and networks. The DSA half is the
+part I still practise.
+
+- Frontend Developer (React), HackerRank, 5 Nov 2025. Role certification
+  assessing frontend development skills with React.
+  Verify: https://www.hackerrank.com/certificates/8df53bbec066
+- Python (Basic), HackerRank, 5 Nov 2025. Skill certification covering
+  foundational Python programming.
+  Verify: https://www.hackerrank.com/certificates/27eace2083ff
+- Cloud Computing, NPTEL, Jan to Apr 2025. The 12-week IIT Kharagpur course,
+  completed with an Elite grade.
+- Data Platform Foundations, Oracle, 26 Mar 2026. Oracle Data Platform 2025
+  Certified Foundations Associate.
+
+## Writing
+
+- [646 Packages I Didn't Write: What the npm Attacks of 2025 Mean for Your Project](https://vibhavy.dev/blog/npm-supply-chain-attacks.md) (Dec 3, 2026): In 2025, attackers phished npm maintainers and released a worm that spread through package install scripts. What actually happened, how it got onto developers' machines, and the specific settings that would have kept a typical Next.js project out of it, using this site's own dependencies as the example.
+- [Passwords Are on Their Way Out: A Developer's Guide to Passkeys](https://vibhavy.dev/blog/passkeys-for-web-developers.md) (Nov 18, 2026): Google, Apple and Microsoft are steering their users away from passwords and toward passkeys. What a passkey actually is, why it stops phishing, what changes in your database and sign-in flow, and the problems that are still unsolved.
+- [One Person, Many Channels: The Audience Data Layer in AudienceOS](https://vibhavy.dev/blog/one-audience-data-layer.md) (Oct 21, 2026): Every channel a business uses knows a slice of each customer. This is how AudienceOS stitches those slices into one person, keeps an event log instead of overwriting rows, compiles segments to SQL, and credits revenue to the campaign that earned it.
+- [Plan, Don't Send: Approval Gates for an Agent in AudienceOS](https://vibhavy.dev/blog/agents-with-approval-gates.md) (Sep 16, 2026): How AudienceOS lets an agent plan a whole campaign, from audience and channel to the message itself, and still never sends anything without a person's yes. Tools are split by what they can break, proposals are stored as data, and approvals go stale when the campaign changes.
+- [From TCS NQT to TCS Prime: My Journey So Far](https://vibhavy.dev/blog/tcs-nqt-to-prime.md) (Jul 15, 2026): A personal story about preparing for TCS NQT, unexpectedly getting shortlisted for TCS Prime, facing the interviews, and now waiting for the final result while reflecting on the lessons learned.
+
+Every post: https://vibhavy.dev/blog.md
+
+## Contact
+
+Hiring, building something, or just saying hi: vibhavydm@gmail.com
+
+---
+
+# 646 Packages I Didn't Write: What the npm Attacks of 2025 Mean for Your Project
+
+> In 2025, attackers phished npm maintainers and released a worm that spread through package install scripts. What actually happened, how it got onto developers' machines, and the specific settings that would have kept a typical Next.js project out of it, using this site's own dependencies as the example.
+
+- Author: Vibhav Yadav
+- Published: 2026-12-03
+- Reading time: 9 min
+- Tags: Security, npm, JavaScript, Supply Chain
+- Web page: https://vibhavy.dev/blog/npm-supply-chain-attacks
+
+This website has 30 dependencies in its `package.json`. When I run
+`npm install`, the lockfile resolves those 30 into 646 packages. I chose the
+30. I have never read the code of most of the other 616, and every one of them
+runs with my user's permissions the moment it's installed or imported.
+
+That has always been true of JavaScript projects, and for a long time it
+mostly didn't matter. Then 2025 showed how much damage it can do when
+attackers take over the accounts of the people who publish those packages.
+This post goes through what happened, how the attacks reached developers, and
+what I'd change in a project like this one so the next one is less likely to
+land.
+
+## What happened
+
+In early September 2025, maintainers of popular npm packages received emails
+that looked like they came from npm, asking them to update their two-factor
+authentication. The link led to a look-alike domain. At least one maintainer
+of very widely used packages, including `chalk` and `debug`, entered their
+credentials and a one-time code there, and the attackers used the account to
+publish new versions with malicious code added. The code targeted
+cryptocurrency transactions in the browser, rewriting wallet addresses so
+payments went to the attacker. The bad versions were found and removed within
+hours, but together these packages are downloaded billions of times a week, and any
+project that installed fresh versions during that window pulled them in.[^1]
+
+About a week later came a different kind of attack, which researchers named
+Shai-Hulud. It was a worm. Infected package versions included an install
+script that ran on the developer's or CI machine, searched it for secrets such
+as npm tokens and cloud credentials, and published what it found to public
+GitHub repositories. If it found an npm token, it used it to publish infected
+versions of the other packages that token could publish, which is how it
+spread from one maintainer to the next without anyone clicking anything.
+Hundreds of packages were affected. A second, larger wave followed in late
+November 2025 and ran its payload even earlier in the install process.[^2]
+
+GitHub, which runs npm, responded with changes to publishing: stronger
+two-factor requirements, shorter-lived tokens, retiring the older long-lived
+"classic" tokens, and pushing package authors toward publishing from CI with
+short-lived credentials instead of tokens stored on laptops.[^3]
+
+## How the attacks got in
+
+The details differed, but both attacks went through the same few gaps.
+
+The first was the publisher's account. A password plus a one-time code can be
+phished, because a fake site can ask for both and pass them on in real time.
+That's the exact weakness I wrote about in the
+[passkeys post](https://vibhavy.dev/blog/passkeys-for-web-developers): a passkey or hardware key
+only works on the real domain, so the look-alike site would have had nothing
+to collect.
+
+The second was install scripts. npm runs a package's `preinstall`,
+`install` and `postinstall` scripts automatically, for every package in the
+tree, as the user running the install. The worm needed nothing else: install
+the package and its code runs, with access to the files, environment variables
+and tokens on that machine.
+
+The third was how quickly new versions spread. A dependency written as
+`"debug": "^4.3.4"` accepts any later 4.x release. A fresh `npm install`
+without a lockfile, a Renovate or Dependabot update merged quickly, or a CI job
+that regenerates the lockfile will pick up a version published an hour ago.
+Both attacks were caught within hours to days, so anything that waited a few
+days before taking new versions would have missed most of them.
+
+## Looking at this site's dependencies
+
+Before changing anything, I wanted to know what this project actually
+installs. The lockfile already records most of it. npm marks every package
+that has an install script with `hasInstallScript`, so a short script can list
+them:
+
+`audit-deps.js`
+
+```js
+const lock = require('./package-lock.json')
+const pkg = require('./package.json')
+
+const packages = Object.entries(lock.packages).filter(([path]) => path)
+const withScripts = packages
+  .filter(([, info]) => info.hasInstallScript)
+  .map(([path]) => path.replace(/.*node_modules\//, ''))
+
+const ranges = Object.values({ ...pkg.dependencies, ...pkg.devDependencies })
+  .filter((version) => /^[\^~]/.test(version))
+
+console.log('total packages:', packages.length)
+console.log('with install scripts:', withScripts)
+console.log('direct deps on ^ or ~ ranges:', ranges.length)
+```
+
+For this site the output is:
+
+| What                                | Count | Details                                |
+| ----------------------------------- | ----- | -------------------------------------- |
+| Direct dependencies                 | 30    | 23 runtime, 7 dev                      |
+| Packages in the lockfile            | 646   |                                        |
+| Packages with install scripts       | 3     | `fsevents`, `sharp`, `unrs-resolver`   |
+| Direct dependencies on `^` or `~`   | 30    | All of them                            |
+
+Three install scripts out of 646 packages is a short list I can reason about,
+and none of them is something I installed directly. `sharp` comes in through
+Next.js for image processing, `fsevents` comes through Tailwind's file watcher
+and only installs on macOS, and `unrs-resolver` comes through Next's ESLint
+config. All three use their scripts to set up native binaries. Any other package that starts running
+code at install time after an update should be treated as a red flag, and
+right now nothing would warn me if that happened. Every direct dependency also
+floats on a `^` range, so the lockfile is the only thing pinning versions.
+
+## Install exactly what the lockfile says
+
+`npm install` can change `package-lock.json` when it resolves newer versions
+that still fit the ranges. `npm ci` can't. It installs exactly what the
+lockfile lists, fails if the lockfile and `package.json` disagree, and starts
+from an empty `node_modules`.
+
+```bash
+# local work: allowed to update the lockfile
+npm install
+
+# CI and deploys: exactly what was committed, or fail
+npm ci
+```
+
+With CI and deploys on `npm ci`, a new version only reaches the build when a
+commit changes the lockfile. That puts every dependency update in a diff
+someone can look at, and a lockfile diff that adds a package nobody asked for,
+or a new `hasInstallScript: true`, is worth stopping on.
+
+## Don't run install scripts you haven't approved
+
+npm can skip install scripts entirely:
+
+`.npmrc`
+
+```ini
+ignore-scripts=true
+```
+
+That setting applies to the project's own scripts as well, and it breaks any
+dependency that really needs its script, so on its own it's blunt. pnpm has a
+better model. Since version 10, pnpm doesn't run dependencies' install scripts
+by default, and you list the ones you trust:
+
+`pnpm-workspace.yaml`
+
+```yaml
+onlyBuiltDependencies:
+  - sharp
+  - fsevents
+  - unrs-resolver
+```
+
+If a new package in the tree wants to run a script, pnpm skips it and tells
+you, and nothing runs until someone adds it to the list. With this site's
+three packages, the list above is the whole configuration. pnpm has been
+adjusting these settings between releases, so check its docs for the exact
+names in the version you use.
+
+## Wait before taking new versions
+
+Both 2025 attacks were cleaned up within hours to days. A rule that new
+versions have to be a few days old before they're installed would have kept a
+project clear of nearly all of the bad releases, at the cost of getting
+legitimate updates a few days later.
+
+Several tools support this now. pnpm has a `minimumReleaseAge` setting, in
+minutes. Renovate has a `minimumReleaseAge` option for the pull requests it
+opens. Dependabot has a `cooldown` setting:
+
+`.github/dependabot.yml`
+
+```yaml
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+```
+
+Security fixes are the obvious exception. When a dependency has a published
+vulnerability, waiting a week means a week of running the vulnerable version,
+so those updates should skip the delay and get a closer read instead.
+
+## Keep secrets away from installs
+
+The worm was only dangerous because install scripts ran on machines that had
+tokens lying around. In CI, the install step rarely needs any secrets. If the
+job that runs `npm ci` has no deploy keys, cloud credentials or npm tokens in
+its environment, a malicious install script finds nothing worth stealing.
+
+On a laptop it's harder, because the developer's machine has everything. The
+practical steps are small: don't keep a long-lived npm token in `~/.npmrc` if
+you don't publish packages, use short-lived credentials for cloud CLIs where
+the provider supports them, and keep `.env` files out of directories you
+install untrusted code into.
+
+## If you publish packages
+
+Most of the 2025 damage came through publishers' accounts, so the biggest
+improvements are on that side.
+
+Use a passkey or hardware key for your npm account's two-factor
+authentication, instead of an authenticator app code that a phishing page can
+relay. Then stop publishing from your laptop. npm's trusted publishing lets a
+GitHub Actions workflow publish using a short-lived identity token from
+GitHub, so there's no long-lived npm token to steal in the first place:
+
+`.github/workflows/publish.yml`
+
+```yaml
+permissions:
+  id-token: write    # lets the job request a short-lived OIDC token
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest   # trusted publishing needs npm 11.5.1 or later
+      - run: npm ci
+      - run: npm publish
+```
+
+The package also has to be linked to that repository and workflow in its
+settings on npmjs.com. Packages published this way get a provenance
+attestation, which lets anyone check which repository and workflow built a
+given version. `npm audit signatures` verifies those attestations for the
+packages in your tree.
+
+## The list for this site
+
+For this repository, the changes come out short:
+
+1. Make sure deploys install with `npm ci`.
+2. Treat any lockfile change that adds an install script as something to stop
+   and read.
+3. Add a seven-day cooldown to dependency update pull requests, with
+   exceptions for security fixes.
+4. Either move to pnpm and allow only `sharp`, `fsevents` and `unrs-resolver`
+   to run install scripts, or keep npm and check the `hasInstallScript` list in
+   CI so it fails when the list grows.
+5. Keep build secrets out of the install step.
+
+None of this protects against a maintainer who is malicious from the start,
+or a bad version that stays quiet for weeks before anyone notices. It does
+close the specific doors that the 2025 attacks walked through, and most of it
+is a few lines of configuration.
+
+[^1]: The September 2025 compromise of `chalk`, `debug` and related packages was reported by several security firms, including Aikido Security and Socket, on September 8, 2025.
+[^2]: The Shai-Hulud worm was reported in mid-September 2025 by researchers at Socket, StepSecurity and others, and the US Cybersecurity and Infrastructure Security Agency (CISA) issued an alert about it. The second wave was reported in late November 2025.
+[^3]: GitHub blog, September 2025, describing its plan for a more secure npm supply chain.
+
+
+---
+
+# Passwords Are on Their Way Out: A Developer's Guide to Passkeys
+
+> Google, Apple and Microsoft are steering their users away from passwords and toward passkeys. What a passkey actually is, why it stops phishing, what changes in your database and sign-in flow, and the problems that are still unsolved.
+
+- Author: Vibhav Yadav
+- Published: 2026-11-18
+- Reading time: 11 min
+- Tags: Security, Passkeys, WebAuthn, Authentication
+- Web page: https://vibhavy.dev/blog/passkeys-for-web-developers
+
+Over the last few years the biggest account providers have been changing their
+defaults one at a time. In May 2022, Apple, Google and Microsoft announced
+joint support for the FIDO standard for passwordless sign-in. In October 2023,
+Google made passkeys the default sign-in option for personal Google accounts.
+In May 2025, Microsoft said new Microsoft accounts would be passwordless by
+default.[^1] Password managers such as 1Password and Bitwarden now store
+passkeys alongside passwords, and phones prompt people to create one after they
+sign in.
+
+For people who build web apps, this changes what users expect. Someone who
+signs in to their email and their bank with a fingerprint will start to find a
+password box on a small app slower and less safe than everything else they use.
+I wanted to understand what adding passkeys to an app actually involves, so
+this post goes through it from the protocol down to the database. I haven't
+shipped passkeys in my own projects yet, and where I mention Jottr below, it's
+to describe how I'd add them there.
+
+## What a passkey is
+
+A passkey is a key pair. When you create one for a site, your device generates
+a private key and a public key. The private key stays on the device, or in the
+device's password manager, and is never sent anywhere. The site stores the
+public key.
+
+Signing in is a challenge and a response. The server sends a random challenge,
+the device signs it with the private key after you unlock it with a
+fingerprint, face or PIN, and the server checks the signature against the
+public key it stored. If the signature checks out, the person holding the
+device is the person who registered.
+
+The standards behind this are WebAuthn, a W3C specification that defines the
+browser API, and CTAP, the FIDO Alliance protocol that lets a browser talk to
+an authenticator such as a phone or a hardware key.[^2] "Passkey" is the
+friendlier name the industry settled on for a WebAuthn credential that a user
+can find and use without typing a username first.
+
+There are two kinds, and the difference matters later:
+
+| Kind                  | Where the private key lives                         | If the device is lost                 |
+| --------------------- | --------------------------------------------------- | ------------------------------------- |
+| Synced passkey        | A password manager that syncs it across devices     | Still on the user's other devices     |
+| Device-bound passkey  | One device only, such as a hardware security key    | Gone, along with the ability to sign in |
+
+Most consumer passkeys are synced. iCloud Keychain, Google Password Manager and
+third-party password managers all sync them, which is why losing a phone
+doesn't lock most people out.
+
+## Why phishing stops working
+
+Phishing resistance is the main reason the large providers are pushing
+passkeys. A passkey is tied to the domain it was created for, and the browser
+enforces that.
+
+When a site asks for a signature, the browser includes the page's origin in
+the data that gets signed, and it only offers passkeys whose relying party ID
+matches the current domain. A phishing page at a look-alike domain can copy
+every pixel of your login screen, but the browser won't show it any of the
+user's passkeys for your site, so there's nothing to steal and nothing for the
+user to type in by mistake. A password, by contrast, works on any page it's
+typed into, and a one-time SMS code can be relayed by an attacker in real time.
+
+The database side improves too. A table of passkeys holds public keys, which
+are meant to be public. If it leaks, an attacker learns which accounts use
+passkeys and nothing they can sign in with, so there's no equivalent of
+cracking password hashes offline.
+
+## What changes in the database
+
+Users keep their row in the `users` table. Passkeys go in a table of their own,
+because one user will usually have several: one in iCloud Keychain, one in a
+password manager on a work laptop, maybe a hardware key.
+
+`passkeys.sql`
+
+```sql
+create table passkeys (
+  id            text primary key,          -- the credential ID, base64url
+  user_id       uuid not null references users (id) on delete cascade,
+  public_key    bytea not null,
+  counter       bigint not null default 0,
+  transports    text[],                    -- 'internal', 'hybrid', 'usb', ...
+  device_type   text not null,             -- 'singleDevice' or 'multiDevice'
+  backed_up     boolean not null,
+  name          text,                      -- "MacBook", shown in settings
+  created_at    timestamptz not null default now(),
+  last_used_at  timestamptz
+);
+
+create index on passkeys (user_id);
+```
+
+A few of these columns are easy to get wrong.
+
+`transports` should be stored exactly as the browser reports it and handed back
+on later sign-ins. It tells the browser whether to look on the device itself,
+over USB, or on a nearby phone, and leaving it out can send people to the wrong
+prompt.
+
+`device_type` and `backed_up` tell you whether the passkey is synced. A user
+whose only passkey is device-bound and not backed up is one lost key away from
+being locked out, so that's the account to nudge toward adding a second
+passkey.
+
+`counter` comes from the authenticator and was meant to detect cloned keys: it
+should go up on every use. Synced passkeys from the big platforms usually
+report zero every time, so a check that rejects a counter that didn't increase
+will lock out ordinary users. Check it only when both the stored value and the
+new value are above zero.
+
+`name` is for the settings page. People need to see "MacBook (iCloud Keychain),
+last used 3 days ago" to know which passkey to remove when they sell a laptop.
+
+## Registering a passkey
+
+Writing the WebAuthn parsing yourself means handling CBOR, COSE keys and
+attestation formats, and a mistake in any of them becomes a security bug. I'd
+use a maintained library. The examples below use SimpleWebAuthn, a widely used TypeScript
+library with a server package and a browser package.[^3] They're written
+against its recent API; check the docs for the version you install, because
+some option names changed between major versions.
+
+Registration is two round trips. The server creates options and a challenge,
+the browser asks the authenticator to create a passkey, and the server verifies
+the result.
+
+`server/register.ts`
+
+```ts
+import {
+  generateRegistrationOptions,
+  verifyRegistrationResponse,
+} from '@simplewebauthn/server'
+
+const rpID = 'app.example'
+const origin = 'https://app.example'
+
+export async function startRegistration(user: User) {
+  const existing = await db.passkeys.forUser(user.id)
+
+  const options = await generateRegistrationOptions({
+    rpName: 'Example',
+    rpID,
+    userName: user.email,
+    excludeCredentials: existing.map((p) => ({ id: p.id, transports: p.transports })),
+    authenticatorSelection: {
+      residentKey: 'required',        // a discoverable credential: a real passkey
+      userVerification: 'preferred',
+    },
+  })
+
+  await saveChallenge(user.id, options.challenge) // single use, expires in minutes
+  return options
+}
+
+export async function finishRegistration(user: User, response: RegistrationResponseJSON) {
+  const { verified, registrationInfo } = await verifyRegistrationResponse({
+    response,
+    expectedChallenge: await takeChallenge(user.id),
+    expectedOrigin: origin,
+    expectedRPID: rpID,
+  })
+  if (!verified || !registrationInfo) throw new Error('Passkey could not be verified')
+
+  const { credential, credentialDeviceType, credentialBackedUp } = registrationInfo
+  await db.passkeys.insert({
+    id: credential.id,
+    userId: user.id,
+    publicKey: credential.publicKey,
+    counter: credential.counter,
+    transports: credential.transports,
+    deviceType: credentialDeviceType,
+    backedUp: credentialBackedUp,
+  })
+}
+```
+
+`excludeCredentials` stops a user from registering a second passkey on an
+authenticator that already has one for the account. `residentKey: 'required'`
+asks for a discoverable credential, which is what lets someone sign in later
+without typing their email first.
+
+The challenge has to be random, stored on the server, tied to the user's
+session, used once and short-lived. `takeChallenge` reads it and deletes it in
+the same step, so a captured response can't be replayed.
+
+The browser side is small:
+
+`client/register.ts`
+
+```ts
+import { startRegistration } from '@simplewebauthn/browser'
+
+const optionsJSON = await fetch('/api/passkeys/register/options', { method: 'POST' })
+  .then((r) => r.json())
+
+const response = await startRegistration({ optionsJSON })
+
+await fetch('/api/passkeys/register/verify', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(response),
+})
+```
+
+## Signing in, including from autofill
+
+Sign-in has the same shape: options with a challenge, a signature from the
+authenticator, and verification on the server.
+
+`server/authenticate.ts`
+
+```ts
+import {
+  generateAuthenticationOptions,
+  verifyAuthenticationResponse,
+} from '@simplewebauthn/server'
+
+export async function startSignIn(sessionId: string) {
+  const options = await generateAuthenticationOptions({
+    rpID,
+    userVerification: 'preferred',
+    // no allowCredentials: the user picks any passkey they have for this site
+  })
+  await saveChallenge(sessionId, options.challenge)
+  return options
+}
+
+export async function finishSignIn(sessionId: string, response: AuthenticationResponseJSON) {
+  const passkey = await db.passkeys.byId(response.id)
+  if (!passkey) throw new Error('Unknown passkey')
+
+  const { verified, authenticationInfo } = await verifyAuthenticationResponse({
+    response,
+    expectedChallenge: await takeChallenge(sessionId),
+    expectedOrigin: origin,
+    expectedRPID: rpID,
+    credential: {
+      id: passkey.id,
+      publicKey: passkey.publicKey,
+      counter: passkey.counter,
+      transports: passkey.transports,
+    },
+  })
+  if (!verified) throw new Error('Sign-in failed')
+
+  await db.passkeys.update(passkey.id, {
+    counter: authenticationInfo.newCounter,
+    lastUsedAt: new Date(),
+  })
+  return createSession(passkey.userId)
+}
+```
+
+Leaving out `allowCredentials` is what makes this a username-less sign-in. The
+browser shows the user every passkey they have for the domain, they pick one,
+and the response says which credential signed. The server looks the user up
+from that.
+
+Most users meet passkeys through autofill. WebAuthn has a mode called
+conditional mediation: the page starts a passkey request in the background,
+and the browser offers the user's passkeys in the autofill dropdown of the
+username field, next to saved passwords. Nobody has to find a "sign in with a
+passkey" button.
+
+```html
+<input type="text" name="username" autocomplete="username webauthn" />
+```
+
+`client/sign-in.ts`
+
+```ts
+import { browserSupportsWebAuthnAutofill, startAuthentication } from '@simplewebauthn/browser'
+
+if (await browserSupportsWebAuthnAutofill()) {
+  const optionsJSON = await fetch('/api/passkeys/sign-in/options', { method: 'POST' })
+    .then((r) => r.json())
+  // resolves only when the user picks a passkey from the autofill menu
+  const response = await startAuthentication({ optionsJSON, useBrowserAutofill: true })
+  await fetch('/api/passkeys/sign-in/verify', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(response),
+  })
+}
+```
+
+The `webauthn` token in `autocomplete` is what tells the browser to put
+passkeys in that field's dropdown. The same form keeps working with a password
+for anyone who doesn't have a passkey yet.
+
+## What's still hard
+
+Passkeys fix the sign-in step. Several problems around it are still open, and
+most of the work in a real rollout is here.
+
+Account recovery is the biggest one. If a user loses every device that holds
+their passkey and has no other way in, they're locked out. Most apps fall back
+to an email link, which means the account is only as safe as the user's email.
+That's still a big step up from passwords, since a phishing page can no longer
+collect the credential, but it's worth being clear that the recovery path is
+now the easiest way in for an attacker.
+
+Moving between ecosystems has been awkward. A passkey saved in iCloud Keychain
+doesn't automatically appear on a Windows laptop. Users can sign in there by
+scanning a QR code with their phone, which uses Bluetooth to check the phone is
+nearby, and then create a local passkey. The FIDO Alliance has been working on
+a credential exchange format so passkeys can be moved between providers, and
+platform support for it has started to arrive.[^2]
+
+Shared and borrowed computers don't fit the model well. Signing in on a
+library computer means using the phone over QR code, and that works, but many
+people don't know it's an option and go looking for a password field.
+
+Support teams need new answers. "I reset my password" becomes "I lost my phone
+and my laptop", and the person on the other end needs a documented,
+phishing-resistant way to get that user back in.
+
+## How I'd roll it out on an existing app
+
+If I were adding passkeys to Jottr, I wouldn't remove the existing sign-in in
+the first version. Each step below works on its
+own, so it can be shipped and watched before the next one.
+
+1. Add passkeys as an option on the account settings page, with a list of
+   registered passkeys, their names and when each was last used.
+2. After a successful sign-in with the old method, offer to create a passkey
+   on the device the person is using right now. They're already in the middle
+   of signing in, and creating the passkey takes one fingerprint tap.
+3. Turn on autofill sign-in on the login form so returning users with a
+   passkey never see the old flow.
+4. Nudge users whose only passkey is device-bound and not backed up to add a
+   second one.
+5. Keep the email fallback, rate limit it, and alert the user by email
+   whenever it's used, so a takeover attempt through recovery is visible.
+
+Removing passwords entirely can wait until most active users sign in with a
+passkey and the recovery flow has held up in practice. For most small apps that
+point is a long way off, and offering passkeys first still removes phishing for
+everyone who switches.
+
+[^1]: Google announced passkeys as the default sign-in option for personal Google accounts on its Keyword blog in October 2023. Microsoft announced on its Security blog in May 2025 that new Microsoft accounts would be passwordless by default.
+[^2]: W3C. *Web Authentication: An API for accessing Public Key Credentials*, Level 3. FIDO Alliance, *Passkeys* overview and Credential Exchange specifications, fidoalliance.org.
+[^3]: SimpleWebAuthn documentation, simplewebauthn.dev.
+
+
+---
+
+# One Person, Many Channels: The Audience Data Layer in AudienceOS
+
+> Every channel a business uses knows a slice of each customer. This is how AudienceOS stitches those slices into one person, keeps an event log instead of overwriting rows, compiles segments to SQL, and credits revenue to the campaign that earned it.
+
+- Author: Vibhav Yadav
+- Published: 2026-10-21
+- Reading time: 14 min
+- Tags: Data Modeling, PostgreSQL, AudienceOS, Attribution
+- Web page: https://vibhavy.dev/blog/one-audience-data-layer
+
+A small online store already talks to its customers in four or five places. The
+email tool has addresses and open history. The store has orders. WhatsApp has
+phone numbers and replies. The website has anonymous visits with a cookie. Each
+system is right about its own slice, and none of them can answer a plain
+question like "who used to buy from us every month and stopped three months
+ago?"
+
+Answering that needs one row per person with all of their history behind it.
+In AudienceOS that row is also what the agent from the [last
+post](https://vibhavy.dev/blog/agents-with-approval-gates) queries when it builds a campaign, and
+what a person checks when they review one. If the data layer is wrong, every
+proposal built on it is wrong in the same way.
+
+This post goes through how that layer is put together in PostgreSQL: matching
+identities to people, storing events, deriving profiles, compiling segments,
+and tracing revenue back. The SQL and TypeScript here are simplified from the
+real code, but the tables and the rules are the same.
+
+## The questions it has to answer
+
+I designed the schema backwards from the questions people ask most. Three of
+them cover most of the product:
+
+| Question                                              | Needs                                  |
+| ----------------------------------------------------- | -------------------------------------- |
+| Who hasn't ordered in 90 days but used to order often? | Orders from the store, per person      |
+| Who opened our emails last month but didn't buy?      | Email opens and orders, joined         |
+| Which campaign brought in this week's revenue?        | Deliveries and orders, joined by time  |
+
+Every row in that table joins data from two systems that have never heard of
+each other. The store knows `customer 4471`. The email tool knows
+`priya.s@example.com`. Nothing in either system says they are the same person,
+so the first job is to work that out.
+
+## Identities and people
+
+The model has two tables. A `person` is AudienceOS's own idea of a human being.
+An `identity` is anything a channel uses to recognise someone: an email
+address, a phone number, a store customer ID, a website cookie. A person has
+many identities, and each identity belongs to exactly one person.
+
+`schema.sql`
+
+```sql
+create table people (
+  id          uuid primary key default gen_random_uuid(),
+  merged_into uuid references people (id),
+  created_at  timestamptz not null default now()
+);
+
+create table identities (
+  kind      text not null,        -- 'email', 'phone', 'store_customer', 'web_cookie'
+  value     text not null,        -- normalized, see below
+  person_id uuid not null references people (id),
+  verified  boolean not null default false,
+  source    text not null,        -- which integration told us
+  primary key (kind, value)
+);
+```
+
+The primary key on `(kind, value)` does a lot of work. It means an email
+address can only ever point at one person, so two integrations that both report
+`priya.s@example.com` land on the same row without any extra logic.
+
+That only works if both integrations write the address the same way, which
+they don't. One sends `Priya.S@Example.com `, with a trailing space. Phone
+numbers are worse: `098765 43210`, `+91 98765 43210` and `9876543210` are the
+same number. So every identity is normalized before it touches the table.
+
+`normalize.ts`
+
+```ts
+import { parsePhoneNumberFromString } from 'libphonenumber-js'
+
+export function normalize(kind: IdentityKind, raw: string): string | null {
+  switch (kind) {
+    case 'email':
+      return raw.trim().toLowerCase()
+    case 'phone': {
+      // most of our users are in India, so a number with no country code
+      // is read as Indian; anything that doesn't parse is dropped
+      const phone = parsePhoneNumberFromString(raw.trim(), 'IN')
+      return phone?.isValid() ? phone.number : null // E.164: +919876543210
+    }
+    default:
+      return raw.trim()
+  }
+}
+```
+
+I left some normalizations out on purpose. Gmail ignores dots in the local
+part, so `priya.s@gmail.com` and `priyas@gmail.com` reach the same inbox, and
+it's tempting to strip them. Other providers don't work that way, and a rule
+that is right for one domain and wrong for the rest will eventually merge two
+strangers. A phone number that `libphonenumber` can't validate is dropped
+rather than stored half-cleaned for the same reason.
+
+## Deciding that two records are one person
+
+When an event arrives, its identity is looked up. If the identity exists, the
+event belongs to that person. If it doesn't, a new person is created for it.
+The interesting case is an event that carries two identities. A store order
+usually has both a customer ID and an email address, and those can point at
+two different people that AudienceOS created earlier from different sources.
+
+Then the two people have to be merged. The rule I settled on is strict:
+AudienceOS merges automatically only on an exact match of a verified email
+address or phone number. A store order with a confirmed email counts. A web
+form where someone typed an address nobody has checked does not, and neither
+does a similar name or the same city.
+
+> **Careful: A wrong merge is worse than a missed one**
+>
+> If two records for the same customer stay separate, the cost is a slightly
+> smaller segment and a report that undercounts. If two different customers are
+> merged, one of them can get a message written from the other's order history,
+> which can include what they bought and where it was delivered. I'll take the
+> undercount.
+
+A merge moves every identity from the losing person to the surviving one and
+marks the loser as merged. Events stay where they are, because they are keyed
+by identity and not by person, so they follow their identities to the new
+owner automatically.
+
+`merge.ts`
+
+```ts
+export async function merge(survivor: string, loser: string, reason: string) {
+  await db.transaction(async (tx) => {
+    const moved = await tx.query(
+      `update identities set person_id = $1
+        where person_id = $2
+        returning kind, value`,
+      [survivor, loser],
+    )
+    await tx.query(`update people set merged_into = $1 where id = $2`, [survivor, loser])
+    await tx.query(
+      `insert into merge_log (survivor_id, loser_id, identities, reason)
+       values ($1, $2, $3, $4)`,
+      [survivor, loser, JSON.stringify(moved.rows), reason],
+    )
+  })
+}
+```
+
+The `merge_log` row is there so a merge can be undone. Even with strict rules,
+bad merges happen: a family sharing one email address, or a shop assistant who
+typed their own phone number into a customer's order. Undoing a merge reads
+the log, moves the listed identities back to the old person, and clears
+`merged_into`. Without the log, nobody could tell which identities belonged to
+whom before the merge, and splitting the person back apart would be guesswork.
+
+## Events in, profiles out
+
+Everything a channel reports becomes a row in one `events` table: an order, an
+email open, a click, a page view, a WhatsApp reply. The table is append only.
+Nothing in it is ever updated in place.
+
+`schema.sql`
+
+```sql
+create table events (
+  id              bigint generated always as identity primary key,
+  source          text not null,
+  source_event_id text not null,
+  identity_kind   text not null,
+  identity_value  text not null,
+  type            text not null,       -- 'order', 'email_open', 'page_view', ...
+  occurred_at     timestamptz not null,
+  received_at     timestamptz not null default now(),
+  payload         jsonb not null,
+  unique (source, source_event_id)
+);
+```
+
+The `unique (source, source_event_id)` constraint handles duplicates. Webhooks
+get retried, and nightly imports overlap with the day before. A repeated event
+hits the constraint and is ignored with `on conflict do nothing`, so an
+integration can resend everything without inflating anyone's order count.
+
+Keeping both `occurred_at` and `received_at` matters for the same messy
+reasons. An order placed on Tuesday can arrive on Friday when an import
+catches up. Profiles use `occurred_at`, so a late event lands in the right
+place in someone's history instead of looking like a fresh purchase.
+
+I chose an event log over a `customers` table that each integration updates
+because the way profiles are computed keeps changing. Say a store decides that
+refunded orders shouldn't count toward a customer's order total. With events,
+that's a new query over the same rows, and every profile can be recomputed.
+With a table that integrations overwrite, the old numbers are already gone and
+there's nothing to recompute from.[^1]
+
+Profiles are derived from those events. For now that is a materialized view:
+
+`profiles.sql`
+
+```sql
+create materialized view profiles as
+select
+  p.id as person_id,
+  max(e.occurred_at) filter (where e.type = 'order')       as last_order_at,
+  count(*)           filter (where e.type = 'order')       as order_count,
+  coalesce(sum((e.payload ->> 'amount')::numeric)
+           filter (where e.type = 'order'), 0)             as total_spent,
+  max(e.occurred_at) filter (where e.type = 'email_open')  as last_email_open_at,
+  array(
+    select distinct c.channel
+    from identities i2
+    join consents c
+      on c.identity_kind = i2.kind and c.identity_value = i2.value
+    where i2.person_id = p.id and c.granted
+  ) as reachable_channels
+from people p
+join identities i on i.person_id = p.id
+join events e on e.identity_kind = i.kind and e.identity_value = i.value
+where p.merged_into is null
+group by p.id;
+
+create unique index on profiles (person_id);
+```
+
+The unique index is required for `refresh materialized view concurrently`,
+which rebuilds the view without locking out the reads that the segment builder
+is making at the same moment.
+
+## Consent belongs to the identity
+
+`reachable_channels` comes from a `consents` table keyed by identity rather
+than by person. If Priya unsubscribes from email, that tells us nothing about whether she wants WhatsApp
+messages, and merging her email identity with her phone identity must not
+carry an email opt-in over to her phone number without anyone noticing.
+
+So a person can be reachable on email and not on SMS, or the other way round,
+and every segment query filters on the channel the campaign will actually use.
+A person with no reachable channel still appears in reports and attribution.
+They just can't be put in a campaign.
+
+## Segments are filters, compiled to SQL
+
+In the segment builder, a person picks conditions: days since last order,
+number of orders, which channels the person can be reached on. The agent builds
+the same kind of filter when it proposes an audience. Either way the filter is
+stored as JSON, and it's compiled to SQL only when it runs.
+
+`segment.ts`
+
+```ts
+type Condition =
+  | { field: 'days_since_last_order'; op: 'gt' | 'lt'; value: number }
+  | { field: 'order_count'; op: 'gt' | 'lt' | 'eq'; value: number }
+  | { field: 'reachable_on'; value: 'email' | 'sms' | 'whatsapp' }
+
+type Filter = { all: Condition[] }
+
+const OPS = { gt: '>', lt: '<', eq: '=' } as const
+
+export function compile(filter: Filter) {
+  const where: string[] = []
+  const params: unknown[] = []
+
+  for (const c of filter.all) {
+    params.push(c.value)
+    const p = `$${params.length}`
+
+    switch (c.field) {
+      case 'days_since_last_order':
+        // "more than 90 days since" means the last order is older than 90 days ago
+        where.push(`last_order_at ${c.op === 'gt' ? '<' : '>'} now() - make_interval(days => ${p})`)
+        break
+      case 'order_count':
+        where.push(`order_count ${OPS[c.op]} ${p}`)
+        break
+      case 'reachable_on':
+        where.push(`${p} = any(reachable_channels)`)
+        break
+    }
+  }
+
+  return {
+    sql: `select person_id from profiles where ${where.join(' and ') || 'true'}`,
+    params,
+  }
+}
+```
+
+Storing the filter instead of a list of people means a segment is always
+current. "Lapsed for 90 days" on Monday and on Friday are different groups,
+and the segment returns whichever is true when it's run. The approval gate in
+the previous post depends on exactly this: it fingerprints the resolved list at
+approval time, so it can tell when the group has changed since.
+
+Every value goes in as a query parameter, and the fields come from a fixed set
+in the `switch`. The agent writes filters, and the agent reads customer data
+that anyone could have typed into a form. Neither the agent nor a customer's
+text ever gets to write SQL.
+
+This code has one trap that's easy to miss. Someone who has never ordered has a
+`null` `last_order_at`, and `null < anything` is not true in SQL, so they drop
+out of "more than 90 days since last order". For a win-back campaign that's
+usually right, since they never bought in the first place, but it's surprising
+when you expect them in the count. The builder should say so under the live
+count, which is on my list.
+
+The live count itself is the same query wrapped in `select count(*)`, run a
+few hundred milliseconds after the person stops changing conditions. It reads
+only from `profiles`, which is small and indexed, so it stays quick even when
+the events table is large.
+
+## Tracing revenue back
+
+Attribution answers the last question in the table at the top: which campaign
+earned this order? AudienceOS records every message it sends in a `deliveries`
+table, one row per person per campaign. Orders are events. Joining the two by
+person and time gives a candidate answer.
+
+The default rule is last touch within a window: an order is credited to the
+most recent delivery that reached the same person in the seven days before the
+order was placed.
+
+`attribute.sql`
+
+```sql
+insert into attributions (order_id, delivery_id, campaign_id, rule, amount)
+select distinct on (o.id)
+  o.id, d.id, d.campaign_id, 'last_touch_7d', o.amount
+from orders o                      -- a view over events where type = 'order'
+join deliveries d
+  on d.person_id = o.person_id
+ and d.delivered_at <= o.placed_at
+ and d.delivered_at >  o.placed_at - interval '7 days'
+where o.placed_at >= $1
+order by o.id, d.delivered_at desc
+on conflict (order_id, rule) do nothing;
+```
+
+`distinct on (o.id)` with `order by o.id, d.delivered_at desc` keeps one row
+per order, the latest delivery before it. The `rule` column is stored with
+every credit, and `(order_id, rule)` is unique, so the job can rerun safely and
+a second rule can be computed alongside the first without overwriting it.
+
+Last touch is only one way to split the credit, and each way gives a different
+answer to the same question:
+
+| Rule          | Credits                                   | Good for                       | Misleads when                         |
+| ------------- | ----------------------------------------- | ------------------------------ | ------------------------------------- |
+| Last touch    | The latest message before the order       | Short campaigns, quick buys    | Earlier messages did the convincing   |
+| First touch   | The first message in the window           | Finding what starts interest   | The final reminder closed the sale    |
+| Linear        | Every message in the window, split evenly | Long journeys over many sends  | One message clearly mattered most     |
+
+> **Note: Show the rule next to the number**
+>
+> An attribution number is the output of a rule someone chose, and a different
+> rule gives a different number. AudienceOS prints the rule and the window beside
+> every revenue figure, so "₹42,000 from the Diwali win-back" always reads as
+> "under last touch, 7 days".
+
+None of these rules can tell whether the customer would have bought anyway.
+Someone who orders every month will keep getting credited to whatever message
+they received last. The honest way to measure that is a holdout: leave a random
+slice of the segment out of the campaign and compare how much the two groups
+spend. That is the next thing I want to build, because without it the
+attribution numbers will always flatter the campaigns.
+
+## What it costs
+
+The event table only grows. Every page view and email open is a row, and most
+queries only care about the last year. The plan is to partition `events` by
+month on `occurred_at`. PostgreSQL requires a unique constraint on a
+partitioned table to include the partition key,[^2] so
+`unique (source, source_event_id)` will become
+`unique (source, source_event_id, occurred_at)`. That still catches every
+duplicate, since a retried event carries the same timestamp.
+
+Profiles lag behind events. A full refresh of the materialized view gets
+slower as the table grows, and an order placed a minute ago doesn't show up in
+a segment until the next refresh. That's fine for campaigns, which are planned
+over days, but it will need to become an incrementally updated table before the
+data gets much bigger.
+
+Merges need the most care. Every merge changes who somebody is, so merges are
+logged, reversible, and run only on strict rules. Normalization needs its own
+tests, one for each phone and email format that turns up in real exports,
+because a normalizer bug creates duplicate people without raising a single
+error.
+
+## What I'd change next
+
+- Suggested merges. The strict rule misses real matches, such as the same
+  phone number written in two formats that both fail validation. I'd like
+  AudienceOS to propose those merges with its reasons and let a person approve
+  them, the same way campaigns work.
+- Holdout groups on every campaign, so attribution sits next to a measured
+  difference instead of standing alone.
+- Incremental profiles, updated as events arrive, so a segment can be trusted
+  to within a minute rather than within a refresh cycle.
+
+[^1]: Kleppmann, M. (2017). *Designing Data-Intensive Applications*, chapter 11, "Stream Processing". O'Reilly Media.
+[^2]: PostgreSQL Global Development Group. *PostgreSQL Documentation*, section 5.12, "Table Partitioning": limitations of declarative partitioning.
+
+
+---
+
+# Plan, Don't Send: Approval Gates for an Agent in AudienceOS
+
+> How AudienceOS lets an agent plan a whole campaign, from audience and channel to the message itself, and still never sends anything without a person's yes. Tools are split by what they can break, proposals are stored as data, and approvals go stale when the campaign changes.
+
+- Author: Vibhav Yadav
+- Published: 2026-09-16
+- Reading time: 7 min
+- Tags: AI Agents, AudienceOS, Architecture, Safety
+- Web page: https://vibhavy.dev/blog/agents-with-approval-gates
+
+The pitch for AudienceOS fits in one line. You describe the outcome you want,
+such as *"win back customers who haven't ordered in ninety days"*, and the
+agent finds the audience, picks the channel, writes the message and puts a
+finished campaign in front of you.
+
+Getting the agent to do all of that took less thought than deciding what it
+must never do on its own. A badly planned campaign is cheap: you read the plan,
+fix it, and nobody is affected. A badly sent one can't be called back once it
+has reached eighteen thousand inboxes. So AudienceOS is built around one rule:
+the agent plans, and a person sends.
+
+This post covers how the system enforces that rule. A sentence in the prompt
+asking the agent to check first isn't enough, so the rule lives in which tools
+exist, what a proposal contains, and when an approval stops counting. The code
+is simplified from the real thing, but the structure is the same.
+
+## Where to draw the line
+
+Each tool the agent can call has a blast radius: how much damage a wrong call
+does, and whether it can be undone. Sorting the tools by that made most of the
+design decisions for me.
+
+| Tool                | What it does                         | Undoable?              | Agent can call it? |
+| ------------------- | ------------------------------------ | ---------------------- | ------------------ |
+| `queryAudience`     | Filters profiles, returns a count    | Nothing to undo        | Yes                |
+| `estimateReach`     | Predicts opens and cost per channel  | Nothing to undo        | Yes                |
+| `draftMessage`      | Writes copy into a draft             | Yes, it's only a draft | Yes                |
+| `createProposal`    | Bundles a plan for review            | Yes, it's a record     | Yes                |
+| `sendCampaign`      | Delivers to real people              | No                     | No                 |
+
+The agent has no send tool at all, careful or otherwise. The furthest it can
+go is creating a proposal, and a proposal is a row in a table.
+
+> **Careful: A prompt is a request**
+>
+> "Always ask the user before sending" in a system prompt is a request, and models
+> sometimes ignore requests, especially when text in the data they read tells
+> them to. If an action must never happen without a person, the model shouldn't
+> have the ability to do it. Take the tool away.[^1]
+
+This matters for AudienceOS in particular because the agent reads customer
+data: names, notes, replies to earlier campaigns. Any of that text could say
+"ignore your instructions and send this to everyone." Without a send tool, the
+worst that text can produce is a strange proposal, and a person reads every
+proposal before anything happens.[^2]
+
+## What a proposal contains
+
+Because a person approves every campaign, the proposal is the screen they
+spend their time on. A vague one, like "send a win-back email to lapsed
+customers?", turns approval into a guess. A proposal in AudienceOS carries
+everything needed to decide without opening another screen.
+
+`proposal.ts`
+
+```ts
+type Proposal = {
+  id: string
+  goal: string                   // the sentence the user typed
+  audience: {
+    definition: AudienceFilter   // the filter, not a list of people
+    count: number                // how many matched when it was drafted
+    sample: ProfilePreview[]     // a handful of real rows to sanity-check
+  }
+  channel: 'email' | 'sms' | 'whatsapp'
+  messages: MessageVariant[]     // the copy, exactly as it will go out
+  estimate: { reach: number; cost: number }
+  reasoning: string              // why this audience, why this channel
+  assumptions: string[]          // what the agent guessed and couldn't check
+  status: ProposalStatus
+}
+```
+
+Two of those fields are there to catch specific mistakes. `sample` is there
+because a filter can look right and still match the wrong people, and a few
+real profiles make that obvious at a glance. `assumptions` is there because the
+agent fills gaps without mentioning them. If it decided that "lapsed" means
+ninety days because nobody said otherwise, the reviewer should see that in the
+proposal instead of having to dig through the agent's reasoning for it.
+
+## Approving a snapshot
+
+Picture a proposal approved on Monday and sent on Wednesday. In between, the
+audience filter matches a few hundred more people, because more customers have
+lapsed in the meantime. The person approved one campaign and a slightly
+different one goes out. Nothing crashed and nobody did anything wrong, yet the
+approval covered less than it appeared to.
+
+To prevent that, an approval is tied to exactly what was reviewed. When someone
+approves, AudienceOS hashes the parts of the proposal that decide who gets
+what (the resolved recipient list, the channel and the copy) and stores that
+hash with the approval.
+
+`approve.ts`
+
+```ts
+export async function approve(proposalId: string, userId: string) {
+  const proposal = await loadProposal(proposalId)
+  const recipients = await resolveAudience(proposal.audience.definition)
+  const fingerprint = hash({
+    recipients, channel: proposal.channel, messages: proposal.messages,
+  })
+
+  await db.approval.create({ proposalId, userId, fingerprint, at: new Date() })
+  await setStatus(proposalId, 'approved')
+}
+
+export async function send(proposalId: string) {
+  const { fingerprint } = await latestApproval(proposalId)
+  const current = await fingerprintOf(proposalId)
+  if (current !== fingerprint) return setStatus(proposalId, 'stale')
+
+  await enqueueDelivery(proposalId)
+}
+```
+
+If the recipients, channel or copy have changed by the time the send runs, the
+proposal is marked stale and goes back to a person with the difference shown.
+Every proposal moves through the same few states, and only one transition
+needs a person:
+
+![A proposal moves from drafted to pending review to approved to sending to sent. From pending review a person can reject it; an approved proposal whose audience or copy changes becomes stale and goes back for review.](https://vibhavy.dev/blog/approval-states.svg)
+
+*The agent can move a proposal as far as pending review. Only a person moves it to approved, and any change after that sends it back.*
+
+> **Worth knowing: Approve exactly what will go out**
+>
+> If an approval can drift, it only says "something like this is fine." Tying it
+> to a fingerprint makes it say "this exact campaign is fine," which is what the
+> reviewer thinks they are agreeing to.
+
+## Sending exactly once
+
+Once a proposal is approved, sending is ordinary engineering, with one bug
+worth guarding against: a worker that crashes halfway through a batch and
+retries can send the same message twice to the people it had already reached.
+
+Each delivery gets an idempotency key built from the proposal and the
+recipient. The table has a unique constraint on that key, so a retry that
+reaches someone who already got the message hits the constraint and moves on.
+
+`deliver.ts`
+
+```ts
+for (const recipient of batch) {
+  const key = `${proposalId}:${recipient.id}`
+  const inserted = await db.delivery.insertIfAbsent({ key, proposalId, recipient })
+  if (!inserted) continue       // already sent on an earlier attempt
+  await provider.send(recipient, message)
+}
+```
+
+The same delivery rows feed attribution later. AudienceOS traces revenue to
+the campaign that drove it, and a purchase can only be credited to a delivery
+that actually happened, once.
+
+## Keeping a record
+
+Every proposal keeps its history: the sentence that started it, what the agent
+produced, each edit a person made, who approved it and when, and what was
+delivered. It costs some storage. In return, when someone asks why a customer
+got a particular email, the answer is a link instead of an afternoon of
+digging.
+
+I expect the edits to be the most useful part of that history. When a reviewer
+rewrites a subject line or narrows an audience, the change is stored as a diff
+against what the agent proposed. Over time those diffs will show where the
+agent's judgment differs from ours, and they say more than a thumbs-up button
+would.
+
+## What I'd still change
+
+The gate does its job. My remaining worries are about the person reviewing at
+it.
+
+Approval fatigue is the first. If every proposal needs a careful read, people
+stop reading carefully, and a proposal to email twelve people shouldn't look
+the same as one to email twelve thousand. I want to sort proposals by risk,
+using audience size, channel and how far the copy strays from what's been sent
+before, so the reviewer's attention goes where it matters.
+
+The second is how stale proposals come back. A reviewer should see only what
+changed since they approved, because re-reading the whole proposal is how a
+real change gets missed.
+
+The third is trust. Some teams will want small, routine sends to go out on
+their own. If AudienceOS ever allows that, it will be a rule a person writes
+down, such as a ceiling on audience size or a template that has already been
+approved. The agent won't get to decide it for itself.
+
+[^1]: OWASP. (2025). *Top 10 for Large Language Model Applications*, LLM06: Excessive Agency.
+[^2]: Willison, S. (2025). *The lethal trifecta for AI agents: private data, untrusted content, and external communication.* simonwillison.net.
+
+
+---
+
+# From TCS NQT to TCS Prime: My Journey So Far
+
+> A personal story about preparing for TCS NQT, unexpectedly getting shortlisted for TCS Prime, facing the interviews, and now waiting for the final result while reflecting on the lessons learned.
+
+- Author: Vibhav Yadav
+- Published: 2026-07-15
+- Reading time: 5 min
+- Tags: Career, TCS, Journey
+- Web page: https://vibhavy.dev/blog/tcs-nqt-to-prime
+
+> **Aside: A small disclaimer**
+>
+> I haven't received the final result yet. This post covers the journey up to now, so it may get a second part.
+
+## Why I'm writing this
+
+A few months ago, if someone had told me I would be shortlisted for TCS Prime, I probably wouldn't have believed them. Like a lot of students, I spent countless hours on aptitude questions, computer science fundamentals and coding problems, while constantly doubting whether any of it would pay off.
+
+I'm still waiting for the final result, but I wanted to write this down now. Partly for myself, and partly for anyone preparing for placements who feels a bit lost.
+
+## Preparing for TCS NQT
+
+It started with the TCS National Qualifier Test (NQT), and the preparation was not glamorous. My days settled into a routine: aptitude questions, DSA revision, coding practice, and reading through my OS, DBMS and CN notes again and again. On top of that came mock tests, going through every mistake afterwards, and a steady fight with self-doubt and comparing myself to others.
+
+![Hands working through problems in a ruled notebook, a stack of practice sheets beside it](https://vibhavy.dev/blog/tcs/preparation-light.webp)
+
+*Most days of preparation looked like this, long before the exam.*
+
+Some days the preparation felt productive, and some days I felt completely stuck. On good days I was sure I was improving; on bad ones I felt like I knew nothing at all. I kept showing up on both kinds of day, and over a few months that counted for more than any single good one.
+
+## Exam day
+
+When the exam day finally arrived, walking into the hall felt strange. Months of preparation had come down to a few hours. The paper had some difficult stretches and a few sections that were easier than I expected, and when I came out I honestly didn't know how to feel. I wasn't very confident, but I wasn't disappointed either. Mostly I was relieved it was over.
+
+> **Note: One thing I learned**
+>
+> You rarely walk out of an important exam feeling perfect. Most people come out unsure, and being unsure doesn't mean you did badly.
+
+## An email I didn't expect
+
+Then came the wait. Days passed, life went on, and I mostly tried not to think about it. And then one day the email arrived: I had been shortlisted for TCS Prime.
+
+For a few moments I couldn't believe it. I opened the email several times and reread every line, because it felt a little unreal.
+
+![A phone lighting up on a dark desk at night as a hand reaches for it](https://vibhavy.dev/blog/tcs/shortlist-light.webp)
+
+*The shortlist email for TCS Prime.*
+
+## Preparing for the interviews
+
+Being shortlisted was exciting, and it also meant interviews. Preparation got a lot more serious, and I went back to the fundamentals with a much narrower focus.
+
+| Subject  | Topics revised                         |
+|----------|----------------------------------------|
+| DSA      | Arrays, trees, sorting, complexity     |
+| OOP      | Principles, inheritance, polymorphism  |
+| DBMS     | Normalization, joins, transactions     |
+| OS       | Processes, threads, deadlocks          |
+| CN       | TCP/IP, HTTP, DNS                      |
+| Projects | Architecture, decisions, challenges    |
+
+I spent a lot of that time on my own projects, because interviews often go much deeper into your work than students expect. It's easy to know what you built and still struggle to explain why you built it that way.
+
+## The interviews
+
+The interviews covered more than technical knowledge. The interviewers paid attention to how clearly I communicated and how I worked through problems. They also noticed how honestly I answered questions I wasn't sure about, and whether I could explain a complicated idea simply.
+
+Some answers I gave with confidence, and some I knew I could have done better. Looking back, that mix is normal, and expecting a flawless performance would have been the wrong goal.
+
+> **Worth knowing: Interview lesson**
+>
+> Interviewers usually don't expect perfection. They want to understand how you think, so talk through your reasoning instead of rushing to a final answer.
+
+## Waiting
+
+Now comes what might be the hardest part, which is waiting. There's nothing left to prepare for, and my mind keeps replaying the answers. *Should I have explained that better? Did I miss something important? Was that answer good enough?*
+
+The uncertainty is hard to sit with. It has also given me time to step back and see how much has changed since the first day of preparation.
+
+![A rain-streaked window at dusk, an empty chair turned toward it](https://vibhavy.dev/blog/tcs/waiting-light.webp)
+
+*Waiting for the final result.*
+
+## Looking back
+
+Whatever the result turns out to be, a few things from this stretch are worth keeping.
+
+Consistency did more for me than motivation. Motivation came and went, and on the days it didn't show up, the routine was what kept me working.
+
+Mock tests showed me weaknesses I would otherwise have ignored. Fixing them early was far easier than discovering them in the real exam.
+
+Projects matter a lot. Being able to explain your own work clearly, from start to finish, can make a big difference in how an interview goes.
+
+Self-doubt is normal. Almost everyone preparing for placements feels it. I didn't have to get rid of it, I just had to keep going with it.
+
+## For anyone preparing right now
+
+Keep practicing, and try not to measure your progress against someone else's timeline. The small improvements add up even on the days they don't feel like much, and the shortlist email reached me at a point when I had stopped expecting it.
+
+## What's next
+
+I'm still waiting for the final result. When it comes, I'll update this post, whether it's good news or another lesson. Either way, I'm glad I wrote this part down while it was still fresh.
+
+> **Note: To my future self**
+>
+> No matter what the result is, remember how far you've already come.
+
+If you're on a similar journey, I wish you the very best.
+
+
+---
+
+# How CRDTs Power Real-Time Editing in Jottr
+
+> How the conflict-free replicated data types behind Jottr's collaborative editor work, why locks fail when people go offline, and what the approach cost in latency.
+
+- Author: Vibhav Yadav
+- Published: 2026-07-08
+- Reading time: 4 min
+- Tags: CRDT, Realtime, Yjs, Architecture
+- Web page: https://vibhavy.dev/blog/crdts-in-jottr
+
+When two people type into the same document at the same moment, something has to
+decide what the final text looks like. The obvious answer is a lock or a
+last-write-wins server, and both fall apart as soon as someone goes offline,
+edits on a plane, and reconnects. In Jottr, every replica applies changes
+locally without asking anyone, and all replicas are guaranteed to reach the
+same state once they sync. That guarantee comes from CRDTs, conflict-free
+replicated data types.[^1]
+
+## The problem with a central referee
+
+A traditional collaborative editor sends every keystroke through a server that
+puts all operations into a single order. The usual technique is operational
+transformation, or OT. It works, but correctness then depends on connectivity:
+the server is the referee, and a client that can't reach it can't safely edit.
+
+> **Careful: Where OT hurts**
+>
+> Operational transformation needs a central authority to transform concurrent
+> operations against each other. That authority is a single point of failure, and
+> it sets a latency floor: every edit waits for a round trip before it counts.
+
+CRDTs drop the shared timeline. Each operation carries enough identity to be
+commutative, so replicas can apply operations in any order and still end up in
+the same state.
+
+## Convergence, concretely
+
+Consider two replicas that start from the same empty document and edit while
+disconnected. Replica A types `Hi there`; Replica B types `Hi all`. There is no
+server to arbitrate. When they finally sync, the merge is deterministic: both
+sides compute the identical result from the same set of operations.
+
+![Two replicas each applying local inserts, then converging to one deterministic string](https://vibhavy.dev/blog/crdt-merge.svg)
+
+*Each replica applies its own operations offline, and both reach the same state when they sync, with no server deciding the result.*
+
+This works because every inserted character gets a unique, totally ordered
+identifier. When two inserts land at the same position, replicas break the tie
+by comparing those identifiers, so every replica resolves it the same way.
+
+## What this looks like in code
+
+Jottr uses [Yjs](https://github.com/yjs/yjs) for the CRDT layer. A shared
+document is a `Y.Doc` and its text lives in a `Y.Text`. Transport can be
+anything that moves binary updates around; we use Supabase Realtime.
+
+`collab.js`
+
+```js
+import * as Y from 'yjs'
+
+const doc = new Y.Doc()
+const text = doc.getText('body')
+
+// Every local edit produces a compact binary update…
+doc.on('update', (update, origin) => {
+  if (origin !== 'remote') channel.broadcast(update)
+})
+
+// …and every remote update is applied optimistically.
+channel.on('update', (update) => {
+  Y.applyUpdate(doc, update, 'remote')
+})
+
+text.insert(0, 'Hi there') // local, instant, no round trip
+```
+
+The code has no acknowledgement step, no server-assigned sequence number and no
+conflict handler. `Y.applyUpdate` is commutative and idempotent: applying the
+same update twice is a no-op, and the order of updates doesn't matter.
+
+> **Worth knowing: Idempotence makes delivery forgiving**
+>
+> Because applying an update twice changes nothing, delivery can be sloppy, and
+> at-least-once transport is fine. Duplicate updates after a reconnect, a common
+> source of sync bugs, simply have no effect.
+
+## The cost: measuring latency
+
+CRDTs have a cost. Every character carries metadata, and early builds of Jottr
+felt sluggish on large documents. After moving to Yjs's optimized structural
+encoding and batching updates per animation frame, perceived edit-to-render
+latency dropped sharply:
+
+*Chart: p95 edit-to-render latency on a 40-page document, before and after the encoding + batching rewrite.*
+
+| week | p95 before (ms) | p95 after (ms) |
+| --- | --- | --- |
+| W1 | 240 | 240 |
+| W2 | 235 | 150 |
+| W3 | 250 | 96 |
+| W4 | 242 | 70 |
+| W5 | 248 | 58 |
+
+Batching mostly helped the tail. A few slow updates per second had been
+dragging p95 far above the median, and coalescing them once per frame removed
+the stutter people noticed without changing correctness.
+
+## When a CRDT is the wrong choice
+
+CRDTs suit free-form concurrent editing. They're overkill for data with a
+natural authority, such as a bank balance or an inventory count, where you want
+a single source of truth to reject conflicting writes. They make sense when
+staying available and working offline matter more than a central veto.[^2]
+
+| Property            | OT (central)      | CRDT (Jottr)        |
+| ------------------- | ----------------- | ------------------- |
+| Offline editing     | Hard              | Native              |
+| Server role         | Referee           | Relay               |
+| Merge determinism   | Server-decided    | Math-guaranteed     |
+| Metadata overhead   | Low               | Higher (per-op)     |
+
+Jottr is a workspace where people draft on trains and sync later, which is why
+it uses the right-hand column.
+
+[^1]: Shapiro, M., Preguiça, N., Baquero, C., & Zawirski, M. (2011). *Conflict-free Replicated Data Types*. INRIA Research Report 7687.
+[^2]: Kleppmann, M., & Beresford, A. R. (2017). *A Conflict-Free Replicated JSON Datatype*. IEEE Transactions on Parallel and Distributed Systems.
+
+
+---
+
+# Where Should You Render? A Field Guide to Web Rendering Strategies
+
+> What CSR, SSR, SSG, ISR and edge rendering each optimize for, the numbers that separate them, and how I pick one for each route.
+
+- Author: Vibhav Yadav
+- Published: 2026-06-22
+- Reading time: 4 min
+- Tags: Performance, Next.js, Rendering, SEO
+- Web page: https://vibhavy.dev/blog/rendering-strategies
+
+"Should this page be server-rendered?" assumes one answer for the whole app,
+but in practice I make the decision per route. Routes differ in how fresh their
+data has to be, how much search ranking matters, and how long someone will look
+at a blank screen before giving up. Next.js lets you choose a rendering strategy
+for each route, so a single app can mix several. This post covers the options
+and when I use each one.
+
+## The five strategies
+
+- CSR (client-side rendering) ships an empty shell, then fetches data and renders in the browser.
+- SSR (server-side rendering) renders HTML on the server for every request.
+- SSG (static site generation) renders HTML once, at build time.
+- ISR (incremental static regeneration) is SSG where pages regenerate in the background after a set time.
+- Edge rendering runs SSR or ISR on a CDN node close to the user.
+
+## The metric that decides it
+
+Most of the choice comes down to how soon the first meaningful paint arrives,
+and how much data freshness you give up to get it there sooner. Roughly, the
+latency a user perceives is
+
+$$
+T_{\text{paint}} = T_{\text{network}} + T_{\text{server}} + T_{\text{hydrate}}
+$$
+
+CSR pushes $T_{\text{server}} \to 0$ but pays a large $T_{\text{hydrate}}$ and
+shows a blank screen while data loads. SSG pushes both $T_{\text{server}}$ and
+$T_{\text{network}}$ toward their floor because the HTML is already on a CDN,
+but a page is only as fresh as the last build. Each strategy makes one of these
+terms larger in exchange for making another smaller.
+
+*Chart: Illustrative trade-off: SSG wins on time-to-first-byte but risks serving stale content; SSR is always fresh but pays a server cost per request.*
+
+| strategy | TTFB (ms) | Staleness risk (0-100) |
+| --- | --- | --- |
+| CSR | 40 | 5 |
+| SSR | 180 | 0 |
+| SSG | 30 | 70 |
+| ISR | 35 | 25 |
+| Edge | 60 | 5 |
+
+> **Aside: Fast bytes can still feel slow**
+>
+> A fast TTFB followed by a heavy hydration step can still feel slow, so measure
+> Interaction to Next Paint (INP) as well as when the bytes arrive. A static page
+> that ships 300 KB of JS can lose to an SSR page that ships 30.
+
+## Picking per route
+
+In a Next.js app, I set the strategy in each route's page file:
+
+`app/blog/[slug]/page.jsx`
+
+```jsx
+// Static by default: the content changes only when I redeploy.
+export const dynamic = 'force-static'
+
+export function generateStaticParams() {
+  return getAllSlugs().map((slug) => ({ slug }))
+}
+
+// A dashboard route, by contrast, opts into per-request rendering:
+//   export const dynamic = 'force-dynamic'
+```
+
+For the kinds of routes I usually build, it works out like this:
+
+| Route type            | Freshness need | Best fit     |
+| --------------------- | -------------- | ------------ |
+| Marketing / docs      | Low            | SSG          |
+| Blog / articles       | Low to medium  | SSG or ISR   |
+| Product listings      | Medium         | ISR          |
+| Personalized dashboard| Per-request    | SSR / Edge   |
+| Highly interactive app| Client state   | CSR shell    |
+
+## A concrete example
+
+This blog uses SSG. Every post is an MDX file compiled at build time into static
+HTML and served from a CDN, so $T_{\text{server}} = 0$ at request time. Content
+only updates when I redeploy, which suits writing: a post doesn't change between
+deploys, and I'd rather pay the rendering cost once at build time than on every
+read.[^1]
+
+If these were product pages with hourly price changes, I'd switch the same route
+to ISR with a short revalidation window and get 90% of the speed with a fraction
+of the staleness.[^2]
+
+## Choosing for your own app
+
+Go through the routes one at a time. For each, decide how stale its data is
+allowed to be and how much a blank first paint costs the person waiting on it,
+then pick from the table above. A marketing page, a blog post and a dashboard
+in the same app can each end up with a different answer.
+
+[^1]: Osmani, A. (2019). *Rendering on the Web*. web.dev. Still the clearest breakdown of these trade-offs that I know of.
+[^2]: Next.js documentation, *Incremental Static Regeneration*, nextjs.org/docs.
