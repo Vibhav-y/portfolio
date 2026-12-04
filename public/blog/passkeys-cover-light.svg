@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+<style>
+.flow { fill: none; opacity: 0; stroke-dasharray: 5 200; stroke-dashoffset: 5; animation: flow 3.6s linear infinite; }
+@keyframes flow { from { opacity: 1; stroke-dashoffset: 5; } to { opacity: 1; stroke-dashoffset: -100; } }
+.pulse { opacity: 0; transform-box: fill-box; transform-origin: center; animation: pulse 2.6s ease-out infinite; }
+@keyframes pulse { 0% { opacity: .8; transform: scale(.7); } 100% { opacity: 0; transform: scale(2.4); } }
+.spin { transform-box: fill-box; transform-origin: center; animation: spin 12s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .flow, .pulse, .spin { animation: none; } }
+</style>
+<defs>
+<pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#000000" fill-opacity=".07"/></pattern>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5f5b55"/></marker>
+</defs>
+<rect width="1200" height="630" fill="#f7f5f1"/><rect width="1200" height="630" fill="url(#g)"/>
+<text x="64" y="570" fill="#9a958d" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" letter-spacing="3" text-anchor="start">THE SECRET NEVER LEAVES THE DEVICE</text>
+<rect x="110" y="170" width="220" height="110" rx="10" fill="#ffffff" stroke="#141312" stroke-width="1.6"/>
+<text x="220" y="218" fill="#141312" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" letter-spacing="3" text-anchor="middle">DEVICE</text>
+<text x="220" y="248" fill="#5f5b55" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="1" text-anchor="middle">private key</text>
+<rect x="490" y="170" width="220" height="110" rx="10" fill="#ffffff" stroke="#5f5b55" stroke-width="1.3"/>
+<text x="600" y="218" fill="#141312" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" letter-spacing="3" text-anchor="middle">BROWSER</text>
+<text x="600" y="248" fill="#5f5b55" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="1" text-anchor="middle">checks the site</text>
+<rect x="870" y="170" width="220" height="110" rx="10" fill="#ffffff" stroke="#5f5b55" stroke-width="1.3"/>
+<text x="980" y="218" fill="#141312" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" letter-spacing="3" text-anchor="middle">SERVER</text>
+<text x="980" y="248" fill="#5f5b55" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="1" text-anchor="middle">public key</text>
+<line x1="868" y1="205" x2="712" y2="205" stroke="#5f5b55" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="790" y="192" fill="#5f5b55" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" letter-spacing="1" text-anchor="middle">challenge</text>
+<line x1="488" y1="205" x2="332" y2="205" stroke="#5f5b55" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="410" y="192" fill="#5f5b55" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" letter-spacing="1" text-anchor="middle">challenge</text>
+<line x1="332" y1="250" x2="488" y2="250" stroke="#141312" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="410" y="272" fill="#141312" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" letter-spacing="1" text-anchor="middle">signature</text>
+<line x1="712" y1="250" x2="868" y2="250" stroke="#141312" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="790" y="272" fill="#141312" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" letter-spacing="1" text-anchor="middle">signature</text>
+<path class="flow" pathLength="100" d="M868 205 H712" stroke="#141312" stroke-width="2.4" stroke-linecap="round" style="animation-delay:0s;animation-duration:4s"/>
+<path class="flow" pathLength="100" d="M488 205 H332" stroke="#141312" stroke-width="2.4" stroke-linecap="round" style="animation-delay:1s;animation-duration:4s"/>
+<path class="flow" pathLength="100" d="M332 250 H488" stroke="#141312" stroke-width="2.4" stroke-linecap="round" style="animation-delay:2s;animation-duration:4s"/>
+<path class="flow" pathLength="100" d="M712 250 H868" stroke="#141312" stroke-width="2.4" stroke-linecap="round" style="animation-delay:3s;animation-duration:4s"/>
+<text x="600" y="350" fill="#9a958d" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" letter-spacing="3" text-anchor="middle">ORIGIN</text>
+<text x="520" y="392" fill="#141312" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" letter-spacing="0" text-anchor="start">app.example</text>
+<text x="700" y="392" fill="#141312" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" letter-spacing="0" text-anchor="end">✓</text>
+<text x="520" y="428" fill="#9a958d" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" letter-spacing="0" text-anchor="start">app-example.test</text>
+<text x="700" y="428" fill="#5f5b55" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" letter-spacing="0" text-anchor="end">✗</text>
+<line x1="520" y1="423" x2="672" y2="423" stroke="#9a958d" stroke-width="1.2"/>
+<text x="600" y="470" fill="#9a958d" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" letter-spacing="1" text-anchor="middle">a look-alike site gets nothing to sign</text>
+<text x="220" y="392" fill="#9a958d" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" letter-spacing="2" text-anchor="middle">password</text>
+<line x1="166" y1="387" x2="274" y2="387" stroke="#5f5b55" stroke-width="1.4"/>
+<text x="220" y="428" fill="#9a958d" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" letter-spacing="1" text-anchor="middle">nothing to type</text>
+<text x="980" y="392" fill="#9a958d" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" letter-spacing="1" text-anchor="middle">a leak exposes</text>
+<text x="980" y="412" fill="#9a958d" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" letter-spacing="1" text-anchor="middle">no secrets</text>
+</svg>

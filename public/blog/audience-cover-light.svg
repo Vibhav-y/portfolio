@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+<style>
+.flow { fill: none; opacity: 0; stroke-dasharray: 5 200; stroke-dashoffset: 5; animation: flow 3.6s linear infinite; }
+@keyframes flow { from { opacity: 1; stroke-dashoffset: 5; } to { opacity: 1; stroke-dashoffset: -100; } }
+.pulse { opacity: 0; transform-box: fill-box; transform-origin: center; animation: pulse 2.6s ease-out infinite; }
+@keyframes pulse { 0% { opacity: .8; transform: scale(.7); } 100% { opacity: 0; transform: scale(2.4); } }
+.spin { transform-box: fill-box; transform-origin: center; animation: spin 12s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .flow, .pulse, .spin { animation: none; } }
+</style>
+<defs>
+<pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#000000" fill-opacity=".07"/></pattern>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5f5b55"/></marker>
+</defs>
+<rect width="1200" height="630" fill="#f7f5f1"/><rect width="1200" height="630" fill="url(#g)"/>
+<text x="64" y="570" fill="#9a958d" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" letter-spacing="3" text-anchor="start">MANY CHANNELS · ONE PERSON · ONE ANSWER</text>
+<text x="80" y="157" fill="#5f5b55" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="3" text-anchor="start">EMAIL</text>
+<text x="80" y="176" fill="#9a958d" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" letter-spacing="0" text-anchor="start">priya@…</text>
+<circle cx="250" cy="160" r="5" fill="#141312"/>
+<path d="M250 160 C 430 160, 470 320, 574 320" fill="none" stroke="#5f5b55" stroke-width="1.3"/>
+<path class="flow" pathLength="100" d="M250 160 C 430 160, 470 320, 574 320" stroke="#141312" stroke-width="2.4" stroke-linecap="round" style="animation-delay:0.0s"/>
+<text x="80" y="237" fill="#5f5b55" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="3" text-anchor="start">SMS</text>
+<text x="80" y="256" fill="#9a958d" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" letter-spacing="0" text-anchor="start">+91 98…</text>
+<circle cx="250" cy="240" r="5" fill="#141312"/>
+<path d="M250 240 C 430 240, 470 320, 574 320" fill="none" stroke="#5f5b55" stroke-width="1.3"/>
+<path class="flow" pathLength="100" d="M250 240 C 430 240, 470 320, 574 320" stroke="#141312" stroke-width="2.4" stroke-linecap="round" style="animation-delay:0.7s"/>
+<text x="80" y="317" fill="#5f5b55" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="3" text-anchor="start">WHATSAPP</text>
+<text x="80" y="336" fill="#9a958d" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" letter-spacing="0" text-anchor="start">+91 98…</text>
+<circle cx="250" cy="320" r="5" fill="#141312"/>
+<path d="M250 320 C 430 320, 470 320, 574 320" fill="none" stroke="#5f5b55" stroke-width="1.3"/>
+<path class="flow" pathLength="100" d="M250 320 C 430 320, 470 320, 574 320" stroke="#141312" stroke-width="2.4" stroke-linecap="round" style="animation-delay:1.4s"/>
+<text x="80" y="397" fill="#5f5b55" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="3" text-anchor="start">STORE</text>
+<text x="80" y="416" fill="#9a958d" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" letter-spacing="0" text-anchor="start">order #4471</text>
+<circle cx="250" cy="400" r="5" fill="#141312"/>
+<path d="M250 400 C 430 400, 470 320, 574 320" fill="none" stroke="#5f5b55" stroke-width="1.3"/>
+<path class="flow" pathLength="100" d="M250 400 C 430 400, 470 320, 574 320" stroke="#141312" stroke-width="2.4" stroke-linecap="round" style="animation-delay:2.0999999999999996s"/>
+<text x="80" y="477" fill="#5f5b55" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="3" text-anchor="start">WEBSITE</text>
+<text x="80" y="496" fill="#9a958d" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" letter-spacing="0" text-anchor="start">cookie a91f</text>
+<circle cx="250" cy="480" r="5" fill="#141312"/>
+<path d="M250 480 C 430 480, 470 320, 574 320" fill="none" stroke="#5f5b55" stroke-width="1.3"/>
+<path class="flow" pathLength="100" d="M250 480 C 430 480, 470 320, 574 320" stroke="#141312" stroke-width="2.4" stroke-linecap="round" style="animation-delay:2.8s"/>
+<circle cx="620" cy="320" r="44" fill="#ffffff" stroke="#141312" stroke-width="1.5"/>
+<text x="620" y="316" fill="#141312" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" letter-spacing="2" text-anchor="middle">ONE</text>
+<text x="620" y="334" fill="#141312" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" letter-spacing="2" text-anchor="middle">PERSON</text>
+<line x1="664" y1="320" x2="840" y2="320" stroke="#5f5b55" stroke-width="1.5"/>
+<rect x="840" y="286" width="130" height="68" rx="8" fill="#ffffff" stroke="#5f5b55" stroke-width="1.3"/>
+<text x="905" y="325" fill="#141312" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="2" text-anchor="middle">SEGMENT</text>
+<text x="905" y="268" fill="#5f5b55" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" letter-spacing="0" text-anchor="middle">lapsed &gt; 90 days</text>
+<line x1="970" y1="320" x2="1060" y2="320" stroke="#5f5b55" stroke-width="1.5"/>
+<circle cx="1072" cy="320" r="8" fill="#141312"/>
+<text x="1072" y="364" fill="#5f5b55" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="3" text-anchor="middle">REVENUE</text>
+<path class="flow" pathLength="100" d="M664 320 H1064" stroke="#141312" stroke-width="2.4" stroke-linecap="round" style="animation-delay:1.2s"/>
+<path d="M1072 390 V430 H620 V370" fill="none" stroke="#9a958d" stroke-width="1.3" stroke-dasharray="4 6"/>
+<text x="846" y="452" fill="#9a958d" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" letter-spacing="2" text-anchor="middle">TRACED BACK TO ITS SOURCE</text>
+</svg>

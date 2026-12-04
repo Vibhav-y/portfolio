@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+<style>
+.flow { fill: none; opacity: 0; stroke-dasharray: 5 200; stroke-dashoffset: 5; animation: flow 3.6s linear infinite; }
+@keyframes flow { from { opacity: 1; stroke-dashoffset: 5; } to { opacity: 1; stroke-dashoffset: -100; } }
+.pulse { opacity: 0; transform-box: fill-box; transform-origin: center; animation: pulse 2.6s ease-out infinite; }
+@keyframes pulse { 0% { opacity: .8; transform: scale(.7); } 100% { opacity: 0; transform: scale(2.4); } }
+.spin { transform-box: fill-box; transform-origin: center; animation: spin 12s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .flow, .pulse, .spin { animation: none; } }
+</style>
+<defs>
+<pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity=".05"/></pattern>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#a3a3a3"/></marker>
+</defs>
+<rect width="1200" height="630" fill="#0a0a0a"/><rect width="1200" height="630" fill="url(#g)"/>
+<text x="64" y="570" fill="#6b6b6b" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" letter-spacing="3" text-anchor="start">THE AGENT PLANS · A PERSON SENDS</text>
+<path d="M120 214 V204 H730 V214" fill="none" stroke="#6b6b6b" stroke-width="1"/>
+<text x="425" y="188" fill="#a3a3a3" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="3" text-anchor="middle">THE AGENT · READS, DRAFTS, PROPOSES</text>
+<line x1="80" y1="330" x2="840" y2="330" stroke="#a3a3a3" stroke-width="1.5"/>
+<circle cx="130" cy="330" r="7" fill="#ededed"/>
+<text x="130" y="372" fill="#a3a3a3" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="3" text-anchor="middle">GOAL</text>
+<text x="130" y="300" fill="#a3a3a3" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="0" text-anchor="middle">one sentence</text>
+<circle cx="330" cy="330" r="7" fill="#ededed"/>
+<text x="330" y="372" fill="#a3a3a3" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="3" text-anchor="middle">AUDIENCE</text>
+<text x="330" y="300" fill="#a3a3a3" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="0" text-anchor="middle">18,240 people</text>
+<circle cx="530" cy="330" r="7" fill="#ededed"/>
+<text x="530" y="372" fill="#a3a3a3" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="3" text-anchor="middle">CHANNEL</text>
+<text x="530" y="300" fill="#a3a3a3" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="0" text-anchor="middle">email</text>
+<circle cx="720" cy="330" r="7" fill="#ededed"/>
+<text x="720" y="372" fill="#a3a3a3" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="3" text-anchor="middle">MESSAGE</text>
+<text x="720" y="300" fill="#a3a3a3" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="0" text-anchor="middle">3 variants</text>
+<text x="96" y="402" fill="#ededed" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" letter-spacing="0" text-anchor="start">“win back lapsed buyers”</text>
+<rect x="840" y="290" width="130" height="80" rx="8" fill="#141414" stroke="#ededed" stroke-width="1.5"/>
+<text x="905" y="335" fill="#ededed" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="2" text-anchor="middle">PROPOSAL</text>
+<line x1="970" y1="330" x2="1018" y2="330" stroke="#a3a3a3" stroke-width="1.5"/>
+<rect x="1018" y="260" width="5" height="140" fill="#ededed"/>
+<rect x="1037" y="260" width="5" height="140" fill="#ededed"/>
+<text x="1030" y="238" fill="#ededed" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="3" text-anchor="middle">APPROVAL</text>
+<text x="1030" y="430" fill="#a3a3a3" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" letter-spacing="2" text-anchor="middle">A PERSON SAYS YES</text>
+<line x1="1042" y1="330" x2="1110" y2="330" stroke="#6b6b6b" stroke-width="1.5" stroke-dasharray="4 6"/>
+<circle cx="1120" cy="330" r="8" fill="#0a0a0a" stroke="#a3a3a3" stroke-width="1.5"/>
+<text x="1120" y="372" fill="#a3a3a3" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="3" text-anchor="middle">SEND</text>
+<path class="flow" pathLength="100" d="M80 330 H1016" stroke="#ededed" stroke-width="2.4" stroke-linecap="round" style="animation-delay:0s"/>
+<path class="flow" pathLength="100" d="M80 330 H1016" stroke="#ededed" stroke-width="2.4" stroke-linecap="round" style="animation-delay:1.8s"/>
+</svg>

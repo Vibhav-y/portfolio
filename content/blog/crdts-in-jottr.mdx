@@ -1,59 +1,62 @@
 ---
 title: How CRDTs Power Real-Time Editing in Jottr
 date: 2026-07-08
-summary: A practical tour of the conflict-free replicated data types behind Jottr's collaborative editor — why locks lose, how convergence works, and what it cost in latency.
+summary: How the conflict-free replicated data types behind Jottr's collaborative editor work, why locks fail when people go offline, and what the approach cost in latency.
 tags: [CRDT, Realtime, Yjs, Architecture]
 cover: /blog/crdt-cover.svg
+coverLight: /blog/crdt-cover-light.svg
+ogImage: /blog/crdt-cover.png
 author: Vibhav Yadav
 ---
 
 When two people type into the same document at the same moment, something has to
-decide what the final text looks like. The naive answer — a lock, or a
-last-write-wins server — falls apart the instant your users go offline, edit on a
-plane, and reconnect. Jottr takes a different route: it never asks permission to
-edit. Every replica applies changes locally and *guarantees* they'll converge to
-the same state later. That guarantee comes from **CRDTs** — conflict-free
+decide what the final text looks like. The obvious answer is a lock or a
+last-write-wins server, and both fall apart as soon as someone goes offline,
+edits on a plane, and reconnects. In Jottr, every replica applies changes
+locally without asking anyone, and all replicas are guaranteed to reach the
+same state once they sync. That guarantee comes from CRDTs, conflict-free
 replicated data types.[^1]
 
 ## The problem with a central referee
 
-A traditional collaborative editor routes every keystroke through a server that
-serializes operations into a single order — operational transformation, or OT.
-It works, but it couples correctness to connectivity: the server is the referee,
-and if a client can't reach it, the client can't safely edit.
+A traditional collaborative editor sends every keystroke through a server that
+puts all operations into a single order. The usual technique is operational
+transformation, or OT. It works, but correctness then depends on connectivity:
+the server is the referee, and a client that can't reach it can't safely edit.
 
 <Callout type="warn" title="Where OT hurts">
 Operational transformation needs a central authority to transform concurrent
-operations against each other. That authority is a single point of failure and a
-latency floor — every edit pays a round trip before it's "real".
+operations against each other. That authority is a single point of failure, and
+it sets a latency floor: every edit waits for a round trip before it counts.
 </Callout>
 
-CRDTs invert this. Instead of transforming operations against a shared timeline,
-each operation carries enough identity to be *commutative*: apply them in any
-order, on any replica, and you land in the same place.
+CRDTs drop the shared timeline. Each operation carries enough identity to be
+commutative, so replicas can apply operations in any order and still end up in
+the same state.
 
 ## Convergence, concretely
 
 Consider two replicas that start from the same empty document and edit while
 disconnected. Replica A types `Hi there`; Replica B types `Hi all`. There is no
-server to arbitrate. When they finally sync, the merge is deterministic — both
+server to arbitrate. When they finally sync, the merge is deterministic: both
 sides compute the identical result from the same set of operations.
 
 <Figure
   src="/blog/crdt-merge.svg"
+  srcDark="/blog/crdt-merge-dark.svg"
   alt="Two replicas each applying local inserts, then converging to one deterministic string"
-  caption="Both replicas apply local operations offline, then converge to the same state on sync — no central referee required."
+  caption="Each replica applies its own operations offline, and both reach the same state when they sync, with no server deciding the result."
 />
 
-The trick is that every inserted character gets a unique, totally-ordered
-identifier. Concurrent inserts at the "same" position are broken by comparing
-those identifiers, so every replica resolves the tie the same way.
+This works because every inserted character gets a unique, totally ordered
+identifier. When two inserts land at the same position, replicas break the tie
+by comparing those identifiers, so every replica resolves it the same way.
 
 ## What this looks like in code
 
 Jottr uses [Yjs](https://github.com/yjs/yjs) for the CRDT layer. A shared
-document is a `Y.Doc`; text lives in a `Y.Text`; and transport is anything that
-can move binary updates around — we use Supabase Realtime.
+document is a `Y.Doc` and its text lives in a `Y.Text`. Transport can be
+anything that moves binary updates around; we use Supabase Realtime.
 
 ```js title="collab.js" {6-9}
 import * as Y from 'yjs'
@@ -74,19 +77,19 @@ channel.on('update', (update) => {
 text.insert(0, 'Hi there') // local, instant, no round trip
 ```
 
-Notice what's *not* here: no acknowledgement step, no server-assigned sequence
-number, no conflict handler. `Y.applyUpdate` is commutative and idempotent —
-replaying the same update twice is a no-op, and order doesn't matter.
+The code has no acknowledgement step, no server-assigned sequence number and no
+conflict handler. `Y.applyUpdate` is commutative and idempotent: applying the
+same update twice is a no-op, and the order of updates doesn't matter.
 
-<Callout type="tip" title="Idempotence is a feature">
-Because applying an update twice changes nothing, you can be sloppy about
-delivery. At-least-once transport is fine. That single property removes an entire
-category of sync bugs.
+<Callout type="tip" title="Idempotence makes delivery forgiving">
+Because applying an update twice changes nothing, delivery can be sloppy, and
+at-least-once transport is fine. Duplicate updates after a reconnect, a common
+source of sync bugs, simply have no effect.
 </Callout>
 
 ## The cost: measuring latency
 
-CRDTs aren't free — metadata per character adds up, and early builds of Jottr
+CRDTs have a cost. Every character carries metadata, and early builds of Jottr
 felt sluggish on large documents. After moving to Yjs's optimized structural
 encoding and batching updates per animation frame, perceived edit-to-render
 latency dropped sharply:
@@ -95,8 +98,8 @@ latency dropped sharply:
   type="line"
   xKey="week"
   series={[
-    { key: 'before', name: 'p95 before (ms)', color: '#94a3b8' },
-    { key: 'after', name: 'p95 after (ms)', color: '#f7790f' }
+    { key: 'before', name: 'p95 before (ms)', tone: 'stone' },
+    { key: 'after', name: 'p95 after (ms)', tone: 'accent' }
   ]}
   data={[
     { week: 'W1', before: 240, after: 240 },
@@ -108,16 +111,16 @@ latency dropped sharply:
   caption="p95 edit-to-render latency on a 40-page document, before and after the encoding + batching rewrite."
 />
 
-The absolute numbers matter less than the shape: batching collapsed the tail. A
-few slow updates per second were dragging p95 far above the median, and coalescing
-them per frame fixed the perceived stutter without changing correctness.
+Batching mostly helped the tail. A few slow updates per second had been
+dragging p95 far above the median, and coalescing them once per frame removed
+the stutter people noticed without changing correctness.
 
-## When *not* to reach for a CRDT
+## When a CRDT is the wrong choice
 
-CRDTs shine for free-form concurrent editing. They're overkill for data with a
-natural authority — a bank balance, an inventory count, anything where you
-genuinely want a single source of truth to reject conflicting writes. Reach for
-them when *availability* and *offline-first* matter more than a central veto.[^2]
+CRDTs suit free-form concurrent editing. They're overkill for data with a
+natural authority, such as a bank balance or an inventory count, where you want
+a single source of truth to reject conflicting writes. They make sense when
+staying available and working offline matter more than a central veto.[^2]
 
 | Property            | OT (central)      | CRDT (Jottr)        |
 | ------------------- | ----------------- | ------------------- |
@@ -126,8 +129,8 @@ them when *availability* and *offline-first* matter more than a central veto.[^2
 | Merge determinism   | Server-decided    | Math-guaranteed     |
 | Metadata overhead   | Low               | Higher (per-op)     |
 
-For a knowledge workspace where people draft on trains and reconcile later,
-that trade lands firmly on the CRDT side.
+Jottr is a workspace where people draft on trains and sync later, which is why
+it uses the right-hand column.
 
 [^1]: Shapiro, M., Preguiça, N., Baquero, C., & Zawirski, M. (2011). *Conflict-free Replicated Data Types*. INRIA Research Report 7687.
 [^2]: Kleppmann, M., & Beresford, A. R. (2017). *A Conflict-Free Replicated JSON Datatype*. IEEE Transactions on Parallel and Distributed Systems.

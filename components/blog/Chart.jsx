@@ -1,13 +1,18 @@
 'use client'
 
-// Recharts wrapper for MDX posts. Renders line / area / bar / pie charts with a
-// caption. Client component so ResponsiveContainer can measure the DOM.
+// Recharts wrapper for MDX posts: line / area / bar / pie, with a caption.
+// Client component so ResponsiveContainer can measure the DOM.
+//
+// A series names a tone rather than a colour, so posts never carry hex values
+// of their own; each tone has a value for the dark page and the light one,
+// and the chart redraws when the reader switches. Grid, axes and tick labels
+// are painted from the page's tokens in blog.css, so they follow on their own.
 //
 // Usage in MDX:
 //   <Chart
 //     type="line"
 //     xKey="week"
-//     series={[{ key: 'p95', name: 'p95 latency (ms)', color: '#f7790f' }]}
+//     series={[{ key: 'p95', name: 'p95 latency (ms)', tone: 'accent' }]}
 //     data={[{ week: 'W1', p95: 240 }, { week: 'W2', p95: 180 }]}
 //     caption="Sync latency after the CRDT rewrite"
 //   />
@@ -29,19 +34,29 @@ import {
   Tooltip,
   Legend,
 } from 'recharts'
+import { useBlogTheme } from './theme'
 
-const PALETTE = ['#f7790f', '#6C8EFF', '#4ECDC4', '#c084fc', '#f43f5e', '#22c55e']
+const TONES = {
+  dark: { accent: '#f5f5f5', ink: '#a3a3a3', stone: '#5e5e5e', sand: '#cfcfcf' },
+  light: { accent: '#8c3b22', ink: '#141312', stone: '#a29b8f', sand: '#c9a27c' },
+}
+// the order series take tones in when they don't name one
+const SEQUENCE = ['accent', 'ink', 'stone', 'sand']
 
-const AXIS = { stroke: 'rgba(var(--ink), 0.28)', fontSize: 12, fontFamily: 'IBM Plex Mono, monospace' }
-const GRID = 'rgba(var(--ink), 0.08)'
+const GRID = 'var(--line)'
+const TICK = { fontSize: 11 }
 
-const TOOLTIP_STYLE = {
-  background: 'rgba(var(--paper), 0.92)',
-  border: '1px solid rgba(var(--ink), 0.1)',
-  borderRadius: 12,
-  boxShadow: '0 10px 26px rgba(var(--shadow-ink), 0.1)',
-  fontFamily: 'IBM Plex Mono, monospace',
-  fontSize: 12,
+// inline styles can use the page's tokens, so the tooltip follows the theme
+const TOOLTIP = {
+  contentStyle: {
+    background: 'var(--bg-raise)',
+    border: '1px solid var(--line-hi)',
+    borderRadius: 8,
+    boxShadow: '0 18px 40px -18px rgba(0, 0, 0, 0.35)',
+    padding: '10px 12px',
+  },
+  labelStyle: { color: 'var(--mute)', marginBottom: 4 },
+  itemStyle: { padding: 0 },
 }
 
 export default function Chart({
@@ -56,9 +71,10 @@ export default function Chart({
   nameKey = 'name',
   valueKey = 'value',
 }) {
+  const tones = TONES[useBlogTheme()]
   const s = series.map((item, i) => ({
-    color: PALETTE[i % PALETTE.length],
     ...item,
+    color: tones[item.tone] || tones[SEQUENCE[i % SEQUENCE.length]],
     name: item.name || item.key,
   }))
 
@@ -68,10 +84,10 @@ export default function Chart({
     inner = (
       <LineChart data={data} margin={{ top: 8, right: 12, bottom: 4, left: -8 }}>
         <CartesianGrid stroke={GRID} vertical={false} />
-        <XAxis dataKey={xKey} tick={AXIS} tickLine={false} axisLine={{ stroke: GRID }} />
-        <YAxis tick={AXIS} tickLine={false} axisLine={false} width={44} />
-        <Tooltip contentStyle={TOOLTIP_STYLE} cursor={{ stroke: GRID }} />
-        {showLegend && <Legend wrapperStyle={{ fontSize: 12, fontFamily: 'IBM Plex Mono, monospace' }} />}
+        <XAxis dataKey={xKey} tick={TICK} tickLine={false} axisLine={{ stroke: GRID }} />
+        <YAxis tick={TICK} tickLine={false} axisLine={false} width={44} />
+        <Tooltip {...TOOLTIP} cursor={{ stroke: GRID }} />
+        {showLegend && <Legend iconType="plainline" iconSize={14} wrapperStyle={{ paddingTop: 14 }} />}
         {s.map((ser) => (
           <Line
             key={ser.key}
@@ -79,9 +95,9 @@ export default function Chart({
             dataKey={ser.key}
             name={ser.name}
             stroke={ser.color}
-            strokeWidth={2.4}
+            strokeWidth={1.75}
             dot={{ r: 2.5, strokeWidth: 0, fill: ser.color }}
-            activeDot={{ r: 5 }}
+            activeDot={{ r: 4.5, strokeWidth: 0 }}
           />
         ))}
       </LineChart>
@@ -92,16 +108,16 @@ export default function Chart({
         <defs>
           {s.map((ser) => (
             <linearGradient key={ser.key} id={`grad-${ser.key}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={ser.color} stopOpacity={0.35} />
+              <stop offset="0%" stopColor={ser.color} stopOpacity={0.22} />
               <stop offset="100%" stopColor={ser.color} stopOpacity={0.02} />
             </linearGradient>
           ))}
         </defs>
         <CartesianGrid stroke={GRID} vertical={false} />
-        <XAxis dataKey={xKey} tick={AXIS} tickLine={false} axisLine={{ stroke: GRID }} />
-        <YAxis tick={AXIS} tickLine={false} axisLine={false} width={44} />
-        <Tooltip contentStyle={TOOLTIP_STYLE} cursor={{ stroke: GRID }} />
-        {showLegend && <Legend wrapperStyle={{ fontSize: 12, fontFamily: 'IBM Plex Mono, monospace' }} />}
+        <XAxis dataKey={xKey} tick={TICK} tickLine={false} axisLine={{ stroke: GRID }} />
+        <YAxis tick={TICK} tickLine={false} axisLine={false} width={44} />
+        <Tooltip {...TOOLTIP} cursor={{ stroke: GRID }} />
+        {showLegend && <Legend iconType="plainline" iconSize={14} wrapperStyle={{ paddingTop: 14 }} />}
         {s.map((ser) => (
           <Area
             key={ser.key}
@@ -109,7 +125,7 @@ export default function Chart({
             dataKey={ser.key}
             name={ser.name}
             stroke={ser.color}
-            strokeWidth={2.2}
+            strokeWidth={1.75}
             fill={`url(#grad-${ser.key})`}
             stackId={stacked ? '1' : undefined}
           />
@@ -120,19 +136,19 @@ export default function Chart({
     inner = (
       <BarChart data={data} margin={{ top: 8, right: 12, bottom: 4, left: -8 }}>
         <CartesianGrid stroke={GRID} vertical={false} />
-        <XAxis dataKey={xKey} tick={AXIS} tickLine={false} axisLine={{ stroke: GRID }} />
-        <YAxis tick={AXIS} tickLine={false} axisLine={false} width={44} />
-        <Tooltip contentStyle={TOOLTIP_STYLE} cursor={{ fill: 'rgba(var(--ink), 0.04)' }} />
-        {showLegend && <Legend wrapperStyle={{ fontSize: 12, fontFamily: 'IBM Plex Mono, monospace' }} />}
+        <XAxis dataKey={xKey} tick={TICK} tickLine={false} axisLine={{ stroke: GRID }} />
+        <YAxis tick={TICK} tickLine={false} axisLine={false} width={44} />
+        <Tooltip {...TOOLTIP} cursor={{ fill: 'var(--line)' }} />
+        {showLegend && <Legend iconType="plainline" iconSize={14} wrapperStyle={{ paddingTop: 14 }} />}
         {s.map((ser) => (
           <Bar
             key={ser.key}
             dataKey={ser.key}
             name={ser.name}
             fill={ser.color}
-            radius={[6, 6, 0, 0]}
+            radius={[2, 2, 0, 0]}
             stackId={stacked ? '1' : undefined}
-            maxBarSize={48}
+            maxBarSize={40}
           />
         ))}
       </BarChart>
@@ -140,7 +156,7 @@ export default function Chart({
   } else if (type === 'pie') {
     inner = (
       <PieChart>
-        <Tooltip contentStyle={TOOLTIP_STYLE} />
+        <Tooltip {...TOOLTIP} />
         <Pie
           data={data}
           dataKey={valueKey}
@@ -152,10 +168,10 @@ export default function Chart({
           paddingAngle={2}
         >
           {data.map((entry, i) => (
-            <Cell key={i} fill={entry.color || PALETTE[i % PALETTE.length]} stroke="none" />
+            <Cell key={i} fill={tones[entry.tone] || tones[SEQUENCE[i % SEQUENCE.length]]} stroke="none" />
           ))}
         </Pie>
-        {showLegend && <Legend wrapperStyle={{ fontSize: 12, fontFamily: 'IBM Plex Mono, monospace' }} />}
+        {showLegend && <Legend iconType="plainline" iconSize={14} wrapperStyle={{ paddingTop: 14 }} />}
       </PieChart>
     )
   }
@@ -165,13 +181,17 @@ export default function Chart({
   if (!inner) return null
 
   return (
-    <figure className="blog-chart">
-      <div className="blog-chart__frame" style={{ width: '100%', height }}>
+    <figure className="v5b-chart">
+      <div className="v5b-chart__frame" style={{ height }}>
         <ResponsiveContainer width="100%" height="100%">
           {inner}
         </ResponsiveContainer>
       </div>
-      {caption && <figcaption>{caption}</figcaption>}
+      {caption ? (
+        <figcaption>
+          <span>{caption}</span>
+        </figcaption>
+      ) : null}
     </figure>
   )
 }

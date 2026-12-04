@@ -1,39 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-label="CRDTs in Jottr">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#eef1f7"/>
-      <stop offset="1" stop-color="#e5e9f2"/>
-    </linearGradient>
-    <radialGradient id="blobA" cx="18%" cy="20%" r="60%">
-      <stop offset="0" stop-color="#f7790f" stop-opacity="0.22"/>
-      <stop offset="1" stop-color="#f7790f" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="blobB" cx="86%" cy="78%" r="60%">
-      <stop offset="0" stop-color="#6C8EFF" stop-opacity="0.28"/>
-      <stop offset="1" stop-color="#6C8EFF" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="1200" height="600" fill="url(#bg)"/>
-  <rect width="1200" height="600" fill="url(#blobA)"/>
-  <rect width="1200" height="600" fill="url(#blobB)"/>
-  <g fill="none" stroke="#0f172a" stroke-opacity="0.12">
-    <circle cx="380" cy="300" r="70"/>
-    <circle cx="600" cy="230" r="70"/>
-    <circle cx="600" cy="380" r="70"/>
-    <circle cx="820" cy="300" r="70"/>
-  </g>
-  <g stroke="#f7790f" stroke-width="2" stroke-opacity="0.55">
-    <line x1="450" y1="270" x2="530" y2="240"/>
-    <line x1="450" y1="330" x2="530" y2="370"/>
-    <line x1="670" y1="240" x2="750" y2="285"/>
-    <line x1="670" y1="370" x2="750" y2="315"/>
-  </g>
-  <g fill="#0f172a">
-    <text x="380" y="306" font-family="monospace" font-size="22" text-anchor="middle" fill="#0f172a" opacity="0.7">A</text>
-    <text x="600" y="236" font-family="monospace" font-size="22" text-anchor="middle" opacity="0.7">B</text>
-    <text x="600" y="386" font-family="monospace" font-size="22" text-anchor="middle" opacity="0.7">C</text>
-    <text x="820" y="306" font-family="monospace" font-size="22" text-anchor="middle" opacity="0.7">D</text>
-  </g>
-  <text x="80" y="110" font-family="'Space Grotesk',sans-serif" font-size="26" fill="#f7790f" font-weight="600" letter-spacing="2">REAL-TIME · CRDT</text>
-  <text x="78" y="520" font-family="'Space Grotesk',sans-serif" font-size="52" fill="#0f172a" font-weight="700">Conflict-free editing, explained</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Two replicas edit offline, then converge on the same text">
+<defs>
+  <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#eee9e0" fill-opacity=".07"/></pattern>
+</defs>
+<rect width="1200" height="630" fill="#0d0c0b"/>
+<rect width="1200" height="630" fill="url(#dots)"/>
+<g fill="none" stroke-linecap="round">
+<path d="M80 330 H300" stroke="#eee9e0" stroke-opacity=".55" stroke-width="1.5"/>
+<path d="M300 330 C350 330 350 210 410 210 H740 C810 210 810 330 870 330" stroke="#eee9e0" stroke-opacity=".55" stroke-width="1.5"/>
+<path d="M300 330 C350 330 350 450 410 450 H740 C810 450 810 330 870 330" stroke="#d9a77a" stroke-opacity=".75" stroke-width="1.5"/>
+<path d="M870 330 H1120" stroke="#eee9e0" stroke-width="1.5"/>
+</g>
+<circle cx="140" cy="330" r="5.5" fill="#0d0c0b" stroke="#eee9e0" stroke-width="1.5"/><text x="140" y="312" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#eee9e0" fill-opacity=".9">H</text>
+<circle cx="200" cy="330" r="5.5" fill="#0d0c0b" stroke="#eee9e0" stroke-width="1.5"/><text x="200" y="312" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#eee9e0" fill-opacity=".9">i</text>
+<circle cx="450" cy="210" r="5.5" fill="#eee9e0"/><text x="450" y="192" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#eee9e0" fill-opacity=".9">·</text>
+<circle cx="502" cy="210" r="5.5" fill="#eee9e0"/><text x="502" y="192" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#eee9e0" fill-opacity=".9">t</text>
+<circle cx="554" cy="210" r="5.5" fill="#eee9e0"/><text x="554" y="192" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#eee9e0" fill-opacity=".9">h</text>
+<circle cx="606" cy="210" r="5.5" fill="#eee9e0"/><text x="606" y="192" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#eee9e0" fill-opacity=".9">e</text>
+<circle cx="658" cy="210" r="5.5" fill="#eee9e0"/><text x="658" y="192" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#eee9e0" fill-opacity=".9">r</text>
+<circle cx="710" cy="210" r="5.5" fill="#eee9e0"/><text x="710" y="192" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#eee9e0" fill-opacity=".9">e</text>
+<circle cx="450" cy="450" r="5.5" fill="#d9a77a"/><text x="450" y="480" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#d9a77a" fill-opacity=".9">·</text>
+<circle cx="502" cy="450" r="5.5" fill="#d9a77a"/><text x="502" y="480" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#d9a77a" fill-opacity=".9">a</text>
+<circle cx="554" cy="450" r="5.5" fill="#d9a77a"/><text x="554" y="480" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#d9a77a" fill-opacity=".9">l</text>
+<circle cx="606" cy="450" r="5.5" fill="#d9a77a"/><text x="606" y="480" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#d9a77a" fill-opacity=".9">l</text>
+<circle cx="896" cy="330" r="5.5" fill="#0d0c0b" stroke="#eee9e0" stroke-width="1.5"/><text x="896" y="312" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#eee9e0" fill-opacity=".9">H</text>
+<circle cx="916" cy="330" r="5.5" fill="#0d0c0b" stroke="#eee9e0" stroke-width="1.5"/><text x="916" y="312" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#eee9e0" fill-opacity=".9">i</text>
+<circle cx="936" cy="330" r="5.5" fill="#eee9e0"/><text x="936" y="312" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#eee9e0" fill-opacity=".9">·</text>
+<circle cx="956" cy="330" r="5.5" fill="#eee9e0"/><text x="956" y="312" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#eee9e0" fill-opacity=".9">t</text>
+<circle cx="976" cy="330" r="5.5" fill="#eee9e0"/><text x="976" y="312" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#eee9e0" fill-opacity=".9">h</text>
+<circle cx="996" cy="330" r="5.5" fill="#eee9e0"/><text x="996" y="312" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#eee9e0" fill-opacity=".9">e</text>
+<circle cx="1016" cy="330" r="5.5" fill="#eee9e0"/><text x="1016" y="312" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#eee9e0" fill-opacity=".9">r</text>
+<circle cx="1036" cy="330" r="5.5" fill="#eee9e0"/><text x="1036" y="312" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#eee9e0" fill-opacity=".9">e</text>
+<circle cx="1056" cy="330" r="5.5" fill="#d9a77a"/><text x="1056" y="312" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#d9a77a" fill-opacity=".9">·</text>
+<circle cx="1076" cy="330" r="5.5" fill="#d9a77a"/><text x="1076" y="312" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#d9a77a" fill-opacity=".9">a</text>
+<circle cx="1096" cy="330" r="5.5" fill="#d9a77a"/><text x="1096" y="312" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#d9a77a" fill-opacity=".9">l</text>
+<circle cx="1116" cy="330" r="5.5" fill="#d9a77a"/><text x="1116" y="312" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#d9a77a" fill-opacity=".9">l</text>
+<circle cx="870" cy="330" r="14" fill="none" stroke="#eee9e0" stroke-opacity=".25"/>
+<text x="410" y="154" text-anchor="start" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" letter-spacing="2.4" fill="#eee9e0" fill-opacity=".45">REPLICA A — OFFLINE</text>
+<text x="410" y="520" text-anchor="start" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" letter-spacing="2.4" fill="#d9a77a" fill-opacity=".7">REPLICA B — OFFLINE</text>
+<text x="80" y="374" text-anchor="start" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" letter-spacing="2.4" fill="#eee9e0" fill-opacity=".45">SHARED</text>
+<text x="870" y="374" text-anchor="start" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" letter-spacing="2.4" fill="#eee9e0" fill-opacity=".45">SYNC → CONVERGED</text>
+<text x="64" y="574" text-anchor="start" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" letter-spacing="2.4" fill="#eee9e0" fill-opacity=".45">TWO REPLICAS · NO REFEREE · ONE RESULT</text>
 </svg>

@@ -1,23 +1,46 @@
+# Only the website goes in git: its source (app/, components/, content/, lib/,
+# public/, scripts/) and the config needed to build and deploy it. Everything
+# a machine produces or keeps for itself stays out.
+
 # Dependencies
 node_modules/
+.pnp
+.pnp.*
+.yarn/
 
 # Build output
 .next/
 out/
+build/
 dist/
 dist-ssr/
-build/
-.venv/
-# Coverage and caches
-coverage/
-.turbo/
+next-env.d.ts
+*.tsbuildinfo
 
-# Local environment files
+# Caches
+.cache/
+.turbo/
+.swc/
+.eslintcache
+.stylelintcache
+.parcel-cache/
+coverage/
+.nyc_output/
+
+# Hosting and deploy state
+.vercel/
+.wrangler/
+.netlify/
+.dev.vars
+.dev.vars.*
+
+# Local environment files and secrets
 .env
 .env.*
 !.env.example
 !.env.*.example
 *.local
+*.pem
 
 # Logs
 logs/
@@ -28,25 +51,40 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-# Hosting
-.vercel/
-.wrangler/
-.dev.vars
-.dev.vars.*
+# Python and other local tooling
+.venv/
+venv/
+__pycache__/
 
-# Editor directories and files
+# Editors
 .vscode/*
 !.vscode/extensions.json
 .idea/
-.DS_Store
+.history/
+.cursor/
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+*~
 
-# TypeScript incremental build info
-*.tsbuildinfo
+# Operating system files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
 
-# Local screenshots and review artifacts
+# Screenshots, recordings and review output kept at the project root (site
+# images live in public/ and are not affected)
 /output/
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
+/*.gif
+/*.mp4
+/*.mov

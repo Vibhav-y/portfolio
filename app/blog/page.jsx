@@ -1,67 +1,149 @@
-import { getAllPosts, formatDate } from '../../lib/blog'
 import Link from 'next/link'
-import BlogShell from '../../components/blog/BlogShell'
+import { getAllPosts, formatDate } from '../../lib/blog'
+import BlogChrome from '../../components/blog/BlogChrome'
+import CoverMedia from '../../components/blog/CoverMedia'
+import ViewToggle from '../../components/blog/ViewToggle'
+
+const DESCRIPTION =
+  'Writing by Vibhav Yadav — build logs and notes on real-time collaboration, where to render a web page, and the long road through campus placements.'
 
 export const metadata = {
-  title: 'Writing — Vibhav Yadav',
-  description:
-    'Essays and build logs on full-stack engineering — real-time systems, performance, and the craft of shipping products.',
-  alternates: { canonical: 'https://vibhavy.dev/blog' },
+  title: 'Blog — Vibhav Yadav',
+  description: DESCRIPTION,
+  alternates: {
+    canonical: 'https://vibhavy.dev/blog',
+    types: {
+      'application/rss+xml': 'https://vibhavy.dev/blog/rss.xml',
+      'text/markdown': 'https://vibhavy.dev/blog.md',
+    },
+  },
   openGraph: {
     type: 'website',
     url: 'https://vibhavy.dev/blog',
-    title: 'Writing — Vibhav Yadav',
-    description:
-      'Essays and build logs on full-stack engineering — real-time systems, performance, and the craft of shipping products.',
+    title: 'Blog — Vibhav Yadav',
+    description: DESCRIPTION,
   },
+}
+
+function Meta({ meta }) {
+  return (
+    <p className="v5b-card__meta">
+      <time dateTime={meta.date}>{formatDate(meta.date)}</time>
+      <span aria-hidden="true">&middot;</span>
+      <span>{meta.readingTime} min read</span>
+    </p>
+  )
+}
+
+function Tags({ tags }) {
+  if (!tags.length) return null
+  return (
+    <ul className="v5b-tags" aria-label="Topics">
+      {tags.slice(0, 3).map((tag) => <li key={tag}>{tag}</li>)}
+    </ul>
+  )
+}
+
+function Cover({ meta, eager = false }) {
+  return (
+    <span className="v5b-card__cover" aria-hidden="true">
+      <CoverMedia
+        src={meta.cover}
+        srcLight={meta.coverLight}
+        poster={meta.coverPoster}
+        posterLight={meta.coverPosterLight}
+        eager={eager}
+      />
+    </span>
+  )
 }
 
 export default function BlogIndex() {
   const posts = getAllPosts()
-  const latest = posts.slice(0, 3)
-  const older = posts.slice(3)
+  const [latest, ...rest] = posts
 
   return (
-    <BlogShell>
-      <main className="blog-index" id="blog-main">
-        <header className="blog-index__head">
-          <div>
-            <h1>Things learned.<br/><em>Things worth sharing.</em></h1>
-            <p>Build logs, little discoveries, and the occasional rabbit hole. Notes from figuring things out, one project at a time.</p>
-          </div>
-          <aside className="blog-notebook" aria-label="About these notes"><span className="blog-notebook__tape" aria-hidden="true"/><span className="mono-label">A NOTE TO SELF</span><p>Build something.<br/>Learn something.<br/><em>Write it down.</em></p><span className="blog-notebook__signature">stay curious ✳</span></aside>
-        </header>
-        {latest.length > 0 && <section aria-labelledby="latest-notes-title">
-          <div className="blog-shelf-label"><h2 id="latest-notes-title" className="visually-hidden">Fresh from the notebook</h2><span>the latest notes ↴</span></div>
-          <ul className="blog-grid blog-grid--latest">
-            {latest.map((post, index) => <li key={post.slug}>
-              <Link href={`/blog/${post.slug}`} className="blog-card">
-                <div className="blog-card__file"><span>NOTE / {(index + 1).toString().padStart(2, '0')}</span><span aria-hidden="true">↗</span></div>
-                {post.meta.cover && <div className="blog-card__cover"><img src={post.meta.cover} alt="" loading="lazy"/></div>}
-                <div className="blog-card__body">
-                  <div className="blog-card__tags">{post.meta.tags.slice(0, 3).map(tag => <span key={tag}>{tag}</span>)}</div>
-                  <h3>{post.meta.title}</h3><p>{post.meta.summary}</p>
-                  <div className="blog-card__meta"><time dateTime={post.meta.date}>{formatDate(post.meta.date)}</time><span aria-hidden="true"> / </span><span>{post.meta.readingTime} min read</span></div>
-                  <span className="blog-read-link">Open this note ↗</span>
-                </div>
-              </Link>
-            </li>)}
-          </ul>
-        </section>}
-        {older.length > 0 && <section aria-labelledby="older-notes-title">
-          <div className="blog-shelf-label"><h2 id="older-notes-title" className="visually-hidden">Earlier notes</h2><span>more from the notebook</span></div>
-          <ul className="blog-archive">
-            {older.map((post, index) => <li key={post.slug}>
-              <Link href={`/blog/${post.slug}`} className="blog-archive__row">
-                <span className="blog-archive__number">{(index + 4).toString().padStart(2, '0')}</span>
-                <div className="blog-archive__body"><h3>{post.meta.title}</h3><p>{post.meta.summary}</p><div className="blog-card__meta"><time dateTime={post.meta.date}>{formatDate(post.meta.date)}</time><span aria-hidden="true"> / </span><span>{post.meta.readingTime} min read</span></div></div>
-                <span className="blog-archive__arrow" aria-hidden="true">↗</span>
-              </Link>
-            </li>)}
-          </ul>
-        </section>}
-        {posts.length === 0 && <p className="blog-empty">The first page is still being written. Check back soon.</p>}
+    <BlogChrome>
+      <main id="blog-main" className="v5b-page">
+        <h1 className="visually-hidden">Blog</h1>
+
+        {posts.length === 0 ? (
+          <p className="v5b-empty">The first post is still being written.</p>
+        ) : null}
+
+        {/* the newest post, always shown large */}
+        {latest ? (
+          <section className="v5b-feature" aria-label="Latest post">
+            <Link href={`/blog/${latest.slug}`} className="v5b-feature__link">
+              <Cover meta={latest.meta} eager />
+              <div className="v5b-feature__body">
+                <Meta meta={latest.meta} />
+                <h2 className="v5b-feature__title">{latest.meta.title}</h2>
+                {latest.meta.summary ? (
+                  <p className="v5b-feature__summary">{latest.meta.summary}</p>
+                ) : null}
+                <Tags tags={latest.meta.tags} />
+              </div>
+            </Link>
+          </section>
+        ) : null}
+
+        {/* the rest, as cards or as rows: both are in the page, and
+            <html data-blog-view> shows one */}
+        {rest.length ? (
+          <section className="v5b-more" aria-labelledby="more-title">
+            <div className="v5b-more__head">
+              <h2 id="more-title">Earlier posts</h2>
+              <span>{rest.length}</span>
+              <ViewToggle />
+            </div>
+
+            <ul className="v5b-grid v5b-view v5b-view--grid">
+              {rest.map((post) => (
+                <li key={post.slug}>
+                  <Link href={`/blog/${post.slug}`} className="v5b-card">
+                    <Cover meta={post.meta} />
+                    <Meta meta={post.meta} />
+                    <h3 className="v5b-card__title">{post.meta.title}</h3>
+                    {post.meta.summary ? (
+                      <p className="v5b-card__summary">{post.meta.summary}</p>
+                    ) : null}
+                    <Tags tags={post.meta.tags} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <ol className="v5b-list v5b-view v5b-view--list">
+              {rest.map((post) => (
+                <li key={post.slug}>
+                  <Link href={`/blog/${post.slug}`} className="v5b-row">
+                    <time className="v5b-row__date" dateTime={post.meta.date}>
+                      {formatDate(post.meta.date)}
+                    </time>
+                    <span className="v5b-row__main">
+                      <span className="v5b-row__title">{post.meta.title}</span>
+                      {post.meta.summary ? (
+                        <span className="v5b-row__summary">{post.meta.summary}</span>
+                      ) : null}
+                      <span className="v5b-row__meta">
+                        {post.meta.readingTime} min read
+                        {post.meta.tags.length ? (
+                          <>
+                            <span aria-hidden="true">&middot;</span>
+                            {post.meta.tags.slice(0, 3).join(', ')}
+                          </>
+                        ) : null}
+                      </span>
+                    </span>
+                    <Cover meta={post.meta} />
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ) : null}
       </main>
-    </BlogShell>
+    </BlogChrome>
   )
 }

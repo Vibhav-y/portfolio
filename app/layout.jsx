@@ -1,7 +1,8 @@
 import { Schibsted_Grotesk, Geist_Mono, Caveat } from 'next/font/google'
 import './globals.css'
-import EclipseReveal from '../components/EclipseReveal'
-import TransitionProvider from '../components/PageTransition'
+import { THEME_SCRIPT } from '../components/blog/theme'
+import { VIEW_SCRIPT } from '../components/blog/view'
+import { INTRO_SCRIPT } from '../components/home/introGate'
 
 // Type system: Switzer for headlines, reading and controls, plus a mono
 // for labels. Self-hosted by next/font, exposed as CSS variables and mapped
@@ -49,23 +50,34 @@ export const metadata = {
   },
   alternates: {
     canonical: CANONICAL_URL,
+    // the same page as plain Markdown, for language models and other tools
+    // (scripts/build-agent-files.mjs)
+    types: { 'text/markdown': `${SITE_URL}/index.md` },
   },
 }
 
 export default function RootLayout({ children }) {
   return (
-    // suppressHydrationWarning: the head inline script sets data-eclipse on <html>
-    // before hydration (theme-flash pattern), so its attributes intentionally
-    // differ from the server HTML.
-    <html lang="en" className={`${uiSans.variable} ${labelMono.variable} ${personalHand.variable}`} suppressHydrationWarning>
+    // suppressHydrationWarning: the scripts in <head> below set attributes on
+    // <html> before React hydrates
+    <html
+      lang="en"
+      className={`${uiSans.variable} ${labelMono.variable} ${personalHand.variable}`}
+      suppressHydrationWarning
+    >
       <head>
-        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&amp;display=swap" />
-        <script dangerouslySetInnerHTML={{ __html: `(function(){var crawler=/bot|crawler|spider|slurp|bingpreview|facebookexternalhit|facebot|twitterbot|linkedinbot|embedly|quora link preview|pinterest|whatsapp|telegrambot|discordbot|applebot|google-inspectiontool|lighthouse|headlesschrome/i.test(navigator.userAgent);var show=!crawler&&location.pathname==='/'&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.__v3Eclipse=show;document.documentElement.setAttribute('data-eclipse',show?'show':'skip');})();` }} />
+        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600,700&amp;display=swap" />
         <link rel="icon" href="/favicon.png?v=4" type="image/png" />
+        {/* Run on every full page load, before anything paints, and never
+            again: the layout's <head> is not re-rendered when moving between
+            pages. The blog's reading theme and grid/list view, and whether the
+            home page plays its opening (components/home/introGate.js). */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: VIEW_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
       </head>
       <body>
-        <EclipseReveal />
-        <TransitionProvider>{children}</TransitionProvider>
+        {children}
       </body>
     </html>
   )
