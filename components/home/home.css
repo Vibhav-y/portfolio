@@ -633,7 +633,11 @@ html:has(.v5)::-webkit-scrollbar-thumb { background: rgba(150, 144, 136, .5); bo
   .v5-hero__copy { order: 2; margin-top: 14px; }
   .v5-hero__title { font-size: clamp(28px, 8.6vw, 36px); }
   .v5-hero__sub { margin-top: 12px; font-size: 14.5px; line-height: 1.55; }
-  .v5-hero__acts { margin-top: 18px; }
+  .v5-hero__acts { margin-top: 18px; gap: 12px 24px; }
+  /* the page-wide button size reads as a slab at this width; a step down
+     keeps the pair in proportion with the copy above it */
+  .v5-hero__acts .v5-btn { padding: 11px 20px; font-size: 13.5px; }
+  .v5-hero__acts .v5-link { font-size: 13.5px; }
 }
 
 /* ── hero entrance ───────────────────────────────────────────────────────────

@@ -73,9 +73,13 @@ function DotName() {
     const sansFamily = () => getComputedStyle(document.documentElement).getPropertyValue('--ff-sans').trim() || 'sans-serif'
 
     const sample = () => {
-      const rect = canvas.getBoundingClientRect()
-      const width = Math.min(Math.max(rect.width, 1), 1600)
-      const height = Math.min(Math.max(rect.height, 1), 440)
+      // Layout size, not getBoundingClientRect: the rect includes any transform
+      // on the way in (a page scaled mid-transition on phones), and the
+      // ResizeObserver never fires when that transform ends, so the word was
+      // left drawn at the scaled size — small, up in the corner, and blurry
+      // from a bitmap stretched to fill the box.
+      const width = Math.min(Math.max(canvas.clientWidth, 1), 1600)
+      const height = Math.min(Math.max(canvas.clientHeight, 1), 440)
       const ratio = Math.min(window.devicePixelRatio || 1, 2)
       canvas.width = Math.round(width * ratio)
       canvas.height = Math.round(height * ratio)

@@ -45,7 +45,6 @@ export default function Hero() {
           </p>
 
           <p className="v5-hero__sub">
-            Final-year Computer Science student at Lovely Professional University.
             My favourite part is the moment a messy idea becomes something you
             can actually use.
           </p>
