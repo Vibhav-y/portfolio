@@ -169,6 +169,106 @@ export default function Process() {
       }
     })
 
+    // Narrow screens: no pin and no stage, but the same figure. The cards
+    // are stacked, so each one arrives as its mark when it comes up the
+    // screen and stretches open into its card as it rises towards the
+    // middle — every tile on its own scroll, so the one being read is the
+    // one moving.
+    mm.add('(max-width: 859px) and (prefers-reduced-motion: no-preference)', () => {
+      section.dataset.stretch = 'each'
+
+      const tiles = Array.from(section.querySelectorAll('[data-tile]')).map((el) => ({
+        el,
+        kind: el.dataset.tile,
+        meta: el.querySelector('[data-meta]'),
+        k: el.querySelector('[data-k]'),
+        text: el.querySelector('[data-text]'),
+        center: el.querySelector('[data-center]'),
+        grow: 0,
+        open: 0,
+        w: 0,
+        h: 0,
+        geo: null,
+        nameY: 0,
+      }))
+
+      function measure(tile) {
+        tile.w = tile.el.clientWidth
+        tile.h = tile.el.clientHeight
+        tile.geo = geometry(tile.kind, tile.w, tile.h)
+        tile.el.style.setProperty('--end', `${Math.round(tile.geo.end)}px`)
+        tile.nameY = tile.meta.offsetTop + tile.k.offsetTop + tile.k.offsetHeight / 2
+      }
+
+      const textIn = (open) => Math.min(1, Math.max(0, (open - 0.55) / 0.35))
+
+      function draw(tile) {
+        if (!tile.geo) return
+        tile.el.style.clipPath = clipPath(tile.kind, tile.geo, tile.w, tile.h, tile.grow, tile.open)
+        tile.text.style.opacity = textIn(tile.open)
+        const lift = tile.nameY - tile.h / 2
+        tile.center.style.transform = `translateY(${Math.round(lift * tile.open * 100) / 100}px)`
+      }
+
+      const triggers = []
+      const tweens = []
+      tiles.forEach((tile) => {
+        measure(tile)
+        draw(tile)
+
+        const arrive = gsap.fromTo(tile, { grow: 0 }, {
+          grow: 1,
+          duration: GROW,
+          ease: 'power3.out',
+          paused: true,
+          onUpdate: () => draw(tile),
+        })
+        tweens.push(arrive)
+        const arrival = ScrollTrigger.create({
+          trigger: tile.el,
+          start: 'top 92%',
+          end: 'max',
+          onEnter: () => arrive.play(),
+          onLeaveBack: () => arrive.reverse(),
+        })
+        if (arrival.isActive) arrive.progress(1)
+        triggers.push(arrival)
+
+        const stretch = gsap.to(tile, {
+          open: 1,
+          ease: 'power2.inOut',
+          onUpdate: () => draw(tile),
+          scrollTrigger: {
+            trigger: tile.el,
+            start: 'top 78%',
+            end: 'top 30%',
+            scrub: 0.5,
+          },
+        })
+        tweens.push(stretch)
+      })
+
+      const resize = new ResizeObserver(() => {
+        tiles.forEach((tile) => { measure(tile); draw(tile) })
+      })
+      resize.observe(section.querySelector('.v5-proc__row'))
+
+      requestAnimationFrame(() => ScrollTrigger.refresh())
+
+      return () => {
+        resize.disconnect()
+        triggers.forEach((t) => t.kill())
+        tweens.forEach((t) => { t.scrollTrigger?.kill(); t.kill() })
+        delete section.dataset.stretch
+        tiles.forEach((tile) => {
+          tile.el.style.clipPath = ''
+          tile.el.style.removeProperty('--end')
+          tile.text.style.opacity = ''
+          tile.center.style.transform = ''
+        })
+      }
+    })
+
     return () => mm.revert()
   }, [])
 

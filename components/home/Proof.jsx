@@ -54,6 +54,7 @@ export default function Proof() {
   const peek = useRef(null)
   const move = useRef(null) // set below: move(clientX, clientY)
   const [active, setActive] = useState(-1) // the row under the cursor
+  const [open, setOpen] = useState(-1) // the row opened by a tap, where there is no hover
 
   useEffect(() => observeReveals(root.current), [])
 
@@ -148,6 +149,18 @@ export default function Proof() {
             </div>
             <div className="v5-cert__right">
               <span className="v5-cert__date">{cert.date}</span>
+              {cert.image ? (
+                <button
+                  type="button"
+                  className="v5-cert__view"
+                  aria-expanded={open === i}
+                  aria-controls={`cert-shot-${i}`}
+                  onClick={() => setOpen(open === i ? -1 : i)}
+                >
+                  {open === i ? 'Hide certificate' : 'View certificate'}
+                  <span className="v5-cert__plus" aria-hidden="true" />
+                </button>
+              ) : null}
               {cert.verifyUrl ? (
                 <a
                   className="v5-link"
@@ -159,6 +172,19 @@ export default function Proof() {
                 </a>
               ) : null}
             </div>
+            {/* where there is no hover to bring the certificate up beside
+                the cursor, a tap opens it here under its row */}
+            {cert.image ? (
+              <div
+                className="v5-cert__shot"
+                id={`cert-shot-${i}`}
+                data-open={open === i ? 'true' : undefined}
+              >
+                <div>
+                  <img src={cert.image} alt={`${cert.title} certificate`} loading="lazy" decoding="async" />
+                </div>
+              </div>
+            ) : null}
           </div>
         ))}
       </div>

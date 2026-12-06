@@ -98,7 +98,9 @@ export function geometry(kind, w, h) {
     return {
       end,
       rest: { hw: half, hh: half, r: half },
-      open: { ...open, r: w / 2 },
+      // a tall tile opens into a pill; a wide one (a phone's, stacked) would
+      // be all curve that way, so it opens into a rounded card instead
+      open: { ...open, r: w <= h * 0.6 ? w / 2 : Math.min(w, h) * 0.16 },
     }
   }
 

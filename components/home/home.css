@@ -177,6 +177,12 @@ html:has(.v5)::-webkit-scrollbar-thumb { background: rgba(150, 144, 136, .5); bo
 }
 .v5-skip:focus { left: 16px; }
 
+/* On a phone a screen is short, and the desktop's breathing room between acts
+   came out as most of a screen of nothing between them. */
+@media (max-width: 600px) {
+  .v5 { --act-pad: clamp(56px, 8vh, 76px); }
+}
+
 /* ── shared primitives ───────────────────────────────────────────────────── */
 
 .v5-eyebrow {
@@ -247,6 +253,17 @@ html:has(.v5)::-webkit-scrollbar-thumb { background: rgba(150, 144, 136, .5); bo
 }
 .v5-btn svg { transition: transform .3s var(--ease); }
 .v5-btn:hover svg { transform: translate(2px, -2px); }
+
+/* A finger gets no magnetic pull and no hover, so a press answers instead:
+   the control gives a little under it. Only where there is no hover, so it
+   never fights the magnetic transform on a desktop. */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .v5-btn, .v5-tools__tab, .v5-nav__burger {
+    transition: border-color .25s var(--ease), background-color .25s var(--ease),
+                color .25s var(--ease), transform .18s var(--ease);
+  }
+  .v5-btn:active, .v5-tools__tab:active, .v5-nav__burger:active { transform: scale(.95); }
+}
 
 /* a link that wipes its underline in from the left */
 .v5-link {
@@ -753,9 +770,10 @@ html:has(.v5)::-webkit-scrollbar-thumb { background: rgba(150, 144, 136, .5); bo
   margin-top: clamp(28px, 4vh, 44px);
   padding: 0;
   list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px clamp(20px, 3vw, 36px);
+  /* the same four columns as the facts, so each link starts on a fact's edge */
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px clamp(20px, 2.5vw, 40px);
   font-size: 15px;
 }
 .v5-about__links svg { color: var(--mute); flex: none; transition: color .25s var(--ease); }
@@ -775,6 +793,7 @@ html:has(.v5)::-webkit-scrollbar-thumb { background: rgba(150, 144, 136, .5); bo
   .v5-about__top { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .v5-about__sig { width: min(100%, 420px); justify-self: end; }
   .v5-about__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+  .v5-about__links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
   /* two columns even on a phone: the facts are short, and stacked one per
@@ -784,7 +803,8 @@ html:has(.v5)::-webkit-scrollbar-thumb { background: rgba(150, 144, 136, .5); bo
   .v5-fact { padding-top: 12px; }
   .v5-fact dt { font-size: 9.5px; letter-spacing: .16em; }
   .v5-fact dd { margin-top: 8px; font-size: 15px; }
-  .v5-about__links { margin-top: 28px; }
+  /* one per line: a handle like the email address won't fit half a phone */
+  .v5-about__links { margin-top: 28px; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 }
 
 /* ── act: work ───────────────────────────────────────────────────────────── */
@@ -964,6 +984,23 @@ html:has(.v5)::-webkit-scrollbar-thumb { background: rgba(150, 144, 136, .5); bo
   .v5-deck__body { padding-top: calc(60px + clamp(20px, 3.4vh, 40px)); }
 
   .v5-deck__tail { display: block; height: 100vh; }
+}
+
+/* Phones and tablets, once Projects.jsx has taken over: a pane sticks where
+   its whole card has been seen — bottom on the foot of the screen for a card
+   taller than it, just under the nav for one that fits — and the next slides
+   up over it. Later panes paint over earlier ones by source order. */
+@media (max-width: 1023px) {
+  .v5-deck[data-stack='live'] .v5-deck__item {
+    position: sticky;
+    top: min(76px, calc(100svh - var(--h, 100svh) - 14px));
+  }
+  .v5-deck[data-stack='live'] .v5-deck__card {
+    /* a lip, so the arriving sheet reads as being over the last one */
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--card-accent, var(--accent)) 34%, transparent),
+      0 -24px 48px -8px rgba(0, 0, 0, .7);
+  }
 }
 
 /* Reduced motion keeps the cards and drops the stacking. */
@@ -1314,8 +1351,8 @@ html[data-intro='play'] .v5-intro {
 .v5-proc[data-stretch='live'] .v5-proc__title { grid-column: 1 / 5; grid-row: 1; align-self: start; font-size: clamp(32px, 3.2vw, 50px); }
 .v5-proc[data-stretch='live'] .v5-proc__note  { grid-column: 1 / 4; grid-row: 1; align-self: end; }
 .v5-proc[data-stretch='live'] .v5-proc__row   { grid-column: 5 / -1; grid-row: 1; min-height: 0; }
-.v5-proc[data-stretch='live'] .v5-proc__tile {
-  height: 86%;
+.v5-proc[data-stretch='live'] .v5-proc__tile { height: 86%; }
+.v5-proc[data-stretch] .v5-proc__tile {
   border-radius: 0;
   /* the script clips it to its shape from here; until the first frame is
      drawn it shows nothing rather than a flash of the full card */
@@ -1324,9 +1361,9 @@ html[data-intro='play'] .v5-intro {
 /* the step's name, centred in the resting mark */
 /* on the pinned stage the travelling name in the middle replaces the label at
    the card's corner */
-.v5-proc[data-stretch='live'] .v5-proc__k { visibility: hidden; }
+.v5-proc[data-stretch] .v5-proc__k { visibility: hidden; }
 .v5-proc__center { display: none; }
-.v5-proc[data-stretch='live'] .v5-proc__center {
+.v5-proc[data-stretch] .v5-proc__center {
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -1346,7 +1383,7 @@ html[data-intro='play'] .v5-intro {
    centred on the shape's axis like the shapes themselves: the name (which
    travels here from the middle of the resting mark), the title, the
    paragraph. The hidden label keeps the name's place in that group. */
-.v5-proc[data-stretch='live'] .v5-proc__meta {
+.v5-proc[data-stretch] .v5-proc__meta {
   position: absolute;
   inset: var(--end, 0) 0;
   height: auto;
@@ -1356,18 +1393,24 @@ html[data-intro='play'] .v5-intro {
   padding-inline: clamp(22px, 2.2vw, 36px);
   text-align: center;
 }
-.v5-proc[data-stretch='live'] .v5-proc__k {
+.v5-proc[data-stretch] .v5-proc__k {
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: .22em;
   line-height: 1;
 }
-.v5-proc[data-stretch='live'] .v5-proc__text { max-width: 30ch; }
-.v5-proc[data-stretch='live'] .v5-proc__t { font-size: clamp(22px, 1.9vw, 30px); }
-.v5-proc[data-stretch='live'] .v5-proc__d {
+.v5-proc[data-stretch] .v5-proc__text { max-width: 30ch; }
+.v5-proc[data-stretch] .v5-proc__t { font-size: clamp(22px, 1.9vw, 30px); }
+.v5-proc[data-stretch] .v5-proc__d {
   margin: 14px auto 0;
   font-size: clamp(14px, 1vw, 15.5px);
 }
+
+/* narrow screens, stacked: every tile is a card of its own height, each
+   one stretching open on its own scroll (Process.jsx) */
+.v5-proc[data-stretch='each'] .v5-proc__tile { height: clamp(380px, 106vw, 440px); }
+.v5-proc[data-stretch='each'] .v5-proc__row { gap: 14px; }
+.v5-proc[data-stretch='each'] .v5-proc__text { max-width: 36ch; }
 
 /* ── act: the tools ──────────────────────────────────────────────────────────
    A stage the height of the screen: the heading top left, the tabs at the
@@ -1511,9 +1554,29 @@ html[data-intro='play'] .v5-intro {
     grid-column: 1 / -1;
     grid-row: auto;
   }
-  .v5-tools__tabs { flex-direction: row; flex-wrap: wrap; gap: 4px; }
-  .v5-tools__tab { margin-left: 0; height: 36px; padding: 0 14px; font-size: 14px; }
-  .v5-tools__field { min-height: 0; height: min(118vw, 560px); }
+  /* one row that scrolls sideways, run out to the screen's edges and faded
+     there, so it reads as more to swipe to rather than as cut off */
+  .v5-tools__tabs {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 4px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent);
+  }
+  .v5-tools__tabs::-webkit-scrollbar { display: none; }
+  .v5-tools__tab { flex: none; margin-left: 0; height: 38px; padding: 0 15px; font-size: 14px; }
+  .v5-tools__field { min-height: 0; height: min(130vw, 580px); }
+}
+@media (max-width: 600px) {
+  /* at a phone's sizes a word has to be set larger against its bubble to
+     be read at all */
+  .v5-bubble__word { max-width: 84%; font-size: calc(var(--box, 200px) * .16); }
+  .v5-bubble__name { font-size: calc(var(--box, 200px) * .11); }
 }
 
 /* ── act: proof ──────────────────────────────────────────────────────────── */
@@ -1631,10 +1694,82 @@ html[data-intro='play'] .v5-intro {
   .v5-cert__peek { display: none; }
 }
 
+/* The same certificate on a touch screen: a toggle on the row, and the image
+   opening under it. Never shown where hovering works. */
+.v5-cert__view, .v5-cert__shot { display: none; }
+@media (hover: none), (pointer: coarse) {
+  .v5-cert__view {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--line-hi);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--fg);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform .15s var(--ease), background-color .25s var(--ease);
+  }
+  .v5-cert__view:active { transform: scale(.96); }
+  .v5-cert__view[aria-expanded='true'] { background: var(--bg-sink); }
+  /* a plus that turns into a minus */
+  .v5-cert__plus { position: relative; width: 10px; height: 10px; }
+  .v5-cert__plus::before, .v5-cert__plus::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 4.5px;
+    width: 10px;
+    height: 1px;
+    background: currentColor;
+    transition: transform .35s var(--ease);
+  }
+  .v5-cert__plus::after { transform: rotate(90deg); }
+  .v5-cert__view[aria-expanded='true'] .v5-cert__plus::after { transform: rotate(0deg); }
+
+  .v5-cert__shot {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-rows: 0fr;
+    margin-top: -8px;
+    transition: grid-template-rows .45s var(--ease), margin-top .45s var(--ease);
+  }
+  .v5-cert__shot > div { min-height: 0; overflow: hidden; }
+  .v5-cert__shot img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: contain;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 0 0 1px var(--line);
+    opacity: 0;
+    transform: translateY(-8px) scale(.98);
+    transition: opacity .3s var(--ease), transform .45s var(--ease);
+  }
+  .v5-cert__shot[data-open] { grid-template-rows: 1fr; margin-top: 4px; }
+  .v5-cert__shot[data-open] img { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v5-cert__shot, .v5-cert__shot img { transition: none; }
+}
+
 @media (max-width: 859px) {
   .v5-train { grid-template-columns: 1fr; }
   .v5-cert { grid-template-columns: 1fr; gap: 8px; }
-  .v5-cert__right { text-align: left; justify-items: start; }
+  /* the date, then the row's actions side by side under it */
+  .v5-cert__right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 20px;
+    text-align: left;
+  }
+  .v5-cert__date { flex-basis: 100%; }
 }
 
 /* ── about: currently ────────────────────────────────────────────────────────

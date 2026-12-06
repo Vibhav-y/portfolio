@@ -57,13 +57,14 @@ function bounds(circles) {
  * @param {number} w box width
  * @param {number} h box height
  * @param {number} gap space kept between circles, in px
+ * @param {number} fill share of the box the circles aim to cover
  * @returns {{x:number, y:number, r:number}[]} centres within the box, same order
  */
-export function pack(weights, w, h, gap = 12) {
+export function pack(weights, w, h, gap = 12, fill = FILL) {
   if (!weights.length || !w || !h) return []
 
   const sumSq = weights.reduce((s, k) => s + k * k, 0)
-  const unit = Math.sqrt((FILL * w * h) / (Math.PI * sumSq))
+  const unit = Math.sqrt((fill * w * h) / (Math.PI * sumSq))
   const mean = weights.reduce((s, k) => s + k, 0) / weights.length
 
   // largest first, so the big circles take the middle

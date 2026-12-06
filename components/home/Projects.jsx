@@ -134,6 +134,53 @@ export default function Projects() {
           )
       })
 
+      // Phones and tablets: the same stack, sized for a card that is taller
+      // than the screen. Each pane sticks once its bottom reaches the foot of
+      // the screen (or just under the nav, when it is short enough to fit),
+      // so the whole card is read before anything covers it; the next one
+      // then slides up over it, and the one underneath sinks back and dims.
+      // No pinning and nothing scrubbed but transform and opacity, so the
+      // address bar resizing the viewport costs nothing.
+      mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
+        const deck = root.current.querySelector('.v5-deck')
+        deck.dataset.stack = 'live'
+
+        // the pane's height goes to the CSS, which works out where it sticks
+        const sizes = new ResizeObserver(() => {
+          cardEls.forEach((card, i) => {
+            itemEls[i].style.setProperty('--h', `${card.offsetHeight}px`)
+          })
+        })
+        cardEls.forEach((card) => sizes.observe(card))
+
+        gsap.set(cardEls, { transformOrigin: '50% 100%' })
+        const sinks = []
+        for (let i = 0; i < n - 1; i++) {
+          gsap.set([cardEls[i], veilEls[i]], { willChange: 'transform, opacity' })
+          sinks.push(
+            gsap
+              .timeline({
+                scrollTrigger: {
+                  trigger: itemEls[i + 1],
+                  start: 'top bottom',
+                  end: 'top 12%',
+                  scrub: SCRUB,
+                },
+              })
+              .fromTo(cardEls[i], { scale: 1 }, { scale: 0.92, ease: 'none' }, 0)
+              .fromTo(veilEls[i], { opacity: 0 }, { opacity: 0.5, ease: 'none' }, 0)
+          )
+        }
+
+        return () => {
+          sizes.disconnect()
+          sinks.forEach((tl) => { tl.scrollTrigger?.kill(); tl.kill() })
+          delete deck.dataset.stack
+          itemEls.forEach((item) => item.style.removeProperty('--h'))
+          gsap.set([...cardEls, ...veilEls], { clearProps: 'transform,opacity,willChange,transformOrigin' })
+        }
+      })
+
       return () => mm.revert()
     },
     { scope: root }

@@ -70,6 +70,8 @@ const TOOLS = [
 ]
 
 const GAP = 12 // px between bubbles
+const GAP_NARROW = 6 // the same, on a phone
+const FILL_NARROW = 0.46 // share of a phone's field the cluster aims to cover
 const MOVE = 0.85 // s, a bubble gliding to its new place
 
 // Desktop: how long the act holds at the top, in screen heights of scroll.
@@ -80,6 +82,7 @@ export default function Stack() {
   const root = useRef(null)
   const field = useRef(null)
   const tabRefs = useRef([])
+  const tabList = useRef(null)
   const show = useRef(null) // set by the effect below: show(groupIndex, instant)
   const [active, setActive] = useState(0)
 
@@ -113,7 +116,11 @@ export default function Stack() {
         // with every tool on screen at once the sizes are evened out, so the
         // smallest words stay readable
         const weight = (i) => (group.id === 'all' ? 0.5 + 0.5 * TOOLS[i].w : TOOLS[i].w)
-        const spots = pack(members.map(weight), w, h, GAP)
+        // a phone's field is narrow and the cluster has to read at a glance:
+        // pack tighter, so the bubbles come out as large as the width allows
+        const spots = w < 600
+          ? pack(members.map(weight), w, h, GAP_NARROW, FILL_NARROW)
+          : pack(members.map(weight), w, h, GAP)
         return new Map(members.map((i, n) => [i, spots[n]]))
       })
       unit = Math.max(1, ...layouts.flatMap((m) => Array.from(m.values(), (s) => s.r)))
@@ -271,7 +278,17 @@ export default function Stack() {
     if (i === active) return
     setActive(i)
     show.current?.(i)
-    if (focus) tabRefs.current[i]?.focus()
+    const tab = tabRefs.current[i]
+    if (focus) tab?.focus({ preventScroll: true })
+    // on a phone the tabs are one row that scrolls sideways: bring the chosen
+    // one to the middle of it, without moving the page
+    const list = tabList.current
+    if (tab && list && list.scrollWidth > list.clientWidth) {
+      list.scrollTo({
+        left: tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2,
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+      })
+    }
   }
 
   function onKey(e) {
@@ -298,7 +315,7 @@ export default function Stack() {
         <em>I work with.</em>
       </h2>
 
-      <div className="v5-tools__tabs" role="tablist" aria-label="Tool groups" aria-orientation="vertical" onKeyDown={onKey}>
+      <div ref={tabList} className="v5-tools__tabs" role="tablist" aria-label="Tool groups" aria-orientation="vertical" onKeyDown={onKey}>
         {GROUPS.map((g, i) => (
           <button
             key={g.id}
